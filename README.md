@@ -14,6 +14,9 @@ and you help her look after her very snorty guests.
 - Serve quickly for combos. Patient pugs tip more.
 - Tap Sophie on her throne for cuddles. When her love meter fills, she blesses the parlor:
   every pug calms down and tips double for 12 seconds. Then she takes a royal nap.
+- Sometimes Sophie gets a reverse sneeze (loud, honking breaths in, common in pugs). Rub the glowing
+  spot on her throat until she calms down. While she's honking, the other pugs get worried and lose
+  patience faster.
 - Reach the day's treat goal, then spend treats on upgrades and decor in the shop.
 
 Pick Sophie's coat color on the start screen. Keys `1`–`5` grab items from the counter.
@@ -35,3 +38,4 @@ required, but thank you to:
 - [Pug Dog Grunts, Breaths, Snarls](https://freesound.org/people/EpicWizard/sounds/377001/) by EpicWizard (snorts, grumpy grunts)
 - [Dog sniffing.wav](https://freesound.org/people/jedg/sounds/505821/) by jedg (sniffs)
 - [Dog Huffing](https://freesound.org/people/mhtaylor67/sounds/126037/) by mhtaylor67 (sniffs)
+- [Reverse Sneezing sound](https://freesound.org/people/Mastersoundboy2005/sounds/751806/) by Mastersoundboy2005 (Sophie's reverse sneeze)
