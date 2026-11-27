@@ -19,7 +19,16 @@ and you help her look after her very snorty guests.
   patience faster.
 - Reach the day's treat goal, then spend treats on upgrades and decor in the shop.
 
-Pick Sophie's coat color on the start screen. Keys `1`–`5` grab items from the counter.
+Pick Sophie's coat color and a difficulty on the start screen:
+
+| Difficulty | Pugs waiting at the door | Arrivals | Daily goal | Tips |
+|---|---|---|---|---|
+| Relaxed | up to 2 | slower, very patient pugs | 80% | normal |
+| Normal | up to 3 | normal | normal | normal |
+| Busy | up to 4 | faster | 130% | +25% |
+| Pug Frenzy | up to 5 | much faster | 160% | +50% |
+
+ Keys `1`–`5` grab items from the counter.
 Progress is saved in your browser.
 
 ## Tech
