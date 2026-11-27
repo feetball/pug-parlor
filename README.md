@@ -30,7 +30,7 @@ in the browser with the Web Audio API.
 
 ## Sound credits
 
-All recordings are public domain (CC0) from [Freesound](https://freesound.org). No attribution is
+These recordings are public domain (CC0) from [Freesound](https://freesound.org). No attribution is
 required, but thank you to:
 
 - [Pug dog sleep snore](https://freesound.org/people/samueljustice00/sounds/156597/) by samueljustice00 (snores)
@@ -38,4 +38,8 @@ required, but thank you to:
 - [Pug Dog Grunts, Breaths, Snarls](https://freesound.org/people/EpicWizard/sounds/377001/) by EpicWizard (snorts, grumpy grunts)
 - [Dog sniffing.wav](https://freesound.org/people/jedg/sounds/505821/) by jedg (sniffs)
 - [Dog Huffing](https://freesound.org/people/mhtaylor67/sounds/126037/) by mhtaylor67 (sniffs)
-- [Reverse Sneezing sound](https://freesound.org/people/Mastersoundboy2005/sounds/751806/) by Mastersoundboy2005 (Sophie's reverse sneeze)
+
+Sophie's reverse sneeze comes from
+[Pug reverse sneezing after a bath](https://commons.wikimedia.org/wiki/File:Pug_reverse_sneezing_after_a_bath.ogv)
+by theeternalteambme, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Short clips of its audio
+were cut out, normalized and resampled for the game.

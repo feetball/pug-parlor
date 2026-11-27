@@ -294,7 +294,7 @@ input.t:focus{border-color:var(--grape);outline:none}
     <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
   </div>
 </div>
-<p class="hint">Keys <kbd>1</kbd>–<kbd>5</kbd> grab from the counter. On a phone, turn it sideways for bigger pugs.<br>Pug sounds are public-domain (CC0) recordings from Freesound.</p>
+<p class="hint">Keys <kbd>1</kbd>–<kbd>5</kbd> grab from the counter. On a phone, turn it sideways for bigger pugs.<br>Pug sounds: CC0 recordings from Freesound. Reverse sneeze: “Pug reverse sneezing after a bath” by theeternalteambme, CC BY 3.0, via Wikimedia Commons.</p>
 
 <script>
 (function(){
@@ -516,7 +516,7 @@ const PugVoice=(function(){
 })();
 
 /* ---------- sound ---------- */
-const SPRITE={"snort":[[0,0.62],[0.67,0.68],[1.4,0.42],[1.87,0.34],[2.26,0.6],[2.91,0.38],[3.34,0.48],[3.87,0.54],[4.4599,0.36],[4.8699,0.42],[5.3399,0.4]],"snore":[[5.7899,1.04],[6.8799,1.04],[7.9699,0.9],[8.9199,1.18],[10.1499,0.88],[11.0798,1.12]],"grunt":[[12.2498,0.8],[13.0998,0.7],[13.8498,1.02],[14.9198,0.6]],"sniff":[[15.5698,0.34],[15.9598,0.34],[16.3498,0.3]],"rsneeze":[[16.6998,2.97],[19.7198,4.82]]};
+const SPRITE={"snort":[[0,0.62],[0.67,0.68],[1.4,0.42],[1.87,0.34],[2.26,0.6],[2.91,0.38],[3.34,0.48],[3.87,0.54],[4.4599,0.36],[4.8699,0.42],[5.3399,0.4]],"snore":[[5.7899,1.04],[6.8799,1.04],[7.9699,0.9],[8.9199,1.18],[10.1499,0.88],[11.0798,1.12]],"grunt":[[12.2498,0.8],[13.0998,0.7],[13.8498,1.02],[14.9198,0.6]],"sniff":[[15.5698,0.34],[15.9598,0.34],[16.3498,0.3]],"rsneeze":[[16.6998,4.02],[20.7698,4.97],[25.7898,4.42],[30.2598,4.82],[35.1298,4.97],[40.1498,5.12]]};
 const sfx={ctx:null,on:true,
   init(){
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -561,11 +561,11 @@ const sfx={ctx:null,on:true,
   rsNext(){if(!this.rsOn)return;
     if(!this.ok()){this.rsT=setTimeout(()=>this.rsNext(),400);return}
     const list=this.bank&&this.bank.rsneeze;
-    if(list){const s=this.ctx.createBufferSource();s.buffer=pick(list);const g=this.ctx.createGain();g.gain.value=.55;s.connect(g).connect(this.master);
-      s.onended=()=>{if(this.rsOn&&this.rsSrc===s)this.rsT=setTimeout(()=>this.rsNext(),300)};s.start();this.rsSrc=s}
+    if(list){const s=this.ctx.createBufferSource();s.buffer=pick(list);const g=this.ctx.createGain();g.gain.value=.7;s.connect(g).connect(this.master);
+      s.onended=()=>{if(this.rsOn&&this.rsSrc===s)this.rsT=setTimeout(()=>this.rsNext(),1050)};s.start();this.rsSrc=s}
     else{this.snort();this.rsT=setTimeout(()=>this.rsNext(),650)}},
   rsStop(){this.rsOn=false;clearTimeout(this.rsT);const s=this.rsSrc;this.rsSrc=null;try{s&&s.stop()}catch(e){}},
-  rsDemo(){if(this.bank&&this.bank.rsneeze)this.voice('rsneeze',.55,1);else this.snort()},
+  rsDemo(){if(this.bank&&this.bank.rsneeze)this.voice('rsneeze',.7,1);else this.snort()},
   grumble(){this.grunt()}
 };
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>sfx.init(),{capture:true,passive:true}));
