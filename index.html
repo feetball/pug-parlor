@@ -15,7 +15,7 @@
    paws panel on the right, treat counter along the bottom. Single candy-shop look on a plum frame, by choice. */
 :root{
   --frame:#2B1D31;
-  --wall:#F8DCE5; --wall-stripe:#F3CEDA;
+  --wall:#EBD3D6; --wall-stripe:#E2C4C8;
   --floor:#C3E6D9; --floor-tile:#B2DDCD;
   --ink:#3A2740; --ink-soft:#6E5A74;
   --grape:#7A4A9E; --grape-deep:#5C3479; --grape-soft:#EBDDF5;
@@ -32,11 +32,20 @@ body{background:var(--frame);color:var(--paper);font-family:var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:12px;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #wrap{position:relative;width:100%;overflow:hidden}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:15;border-radius:22px;
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,240,220,0) 55%,rgba(50,25,10,.22) 100%)}
 #stage{position:absolute;top:0;left:0;width:960px;height:600px;transform-origin:0 0;border-radius:22px;overflow:hidden;
   background:
-    linear-gradient(var(--wood-dark),var(--wood-dark)) 0 100px/100% 6px no-repeat,
-    repeating-linear-gradient(90deg,var(--wall) 0 28px,var(--wall-stripe) 28px 56px) 0 0/100% 100px no-repeat,
-    repeating-conic-gradient(var(--floor) 0 25%,var(--floor-tile) 0 50%) 0 0/64px 64px;
+    linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,0)) 0 100px/100% 2px no-repeat,
+    linear-gradient(#8A5A34,#6E4526) 0 100px/100% 8px no-repeat,
+    linear-gradient(rgba(40,20,8,.22),rgba(40,20,8,0)) 0 108px/100% 16px no-repeat,
+    linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,0) 40%,rgba(0,0,0,.05)) 0 0/100% 100px no-repeat,
+    repeating-linear-gradient(90deg,var(--wall) 0 26px,var(--wall-stripe) 26px 28px) 0 0/100% 100px no-repeat,
+    linear-gradient(rgba(70,38,16,.15) 1px,transparent 1px) 0 108px/100% 34px,
+    repeating-linear-gradient(90deg,transparent 0 211px,rgba(70,38,16,.1) 211px 212px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 3px,transparent 3px 17px),
+    linear-gradient(180deg,#CFA477,#B98A5B);
   color:var(--ink);font-family:var(--body);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .hint{color:#CDBBD6;text-align:center;font-size:13px;margin-top:10px}
 .hint kbd{font-family:var(--body);background:#45324D;border-radius:5px;padding:1px 6px;color:var(--paper)}
@@ -58,22 +67,27 @@ button{font-family:var(--body);cursor:pointer}
 
 /* door */
 #door{position:absolute;left:12px;top:70px;width:156px;height:396px;border-radius:16px 16px 6px 6px;
-  background:linear-gradient(#EFE3D3,#E4D3BE);box-shadow:inset 0 0 0 6px var(--wood),inset 0 0 0 9px var(--wood-dark);z-index:1}
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 2px,transparent 2px 11px),linear-gradient(90deg,#C39060,#DDB07F 45%,#C39060);
+  box-shadow:inset 0 0 0 6px #8F6038,inset 0 0 0 9px #6E4526,inset 0 0 18px 10px rgba(60,30,10,.25),0 6px 12px rgba(40,20,8,.25);z-index:1}
 #door .sign{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--wood-dark);color:var(--paper);
   font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:1px;padding:3px 12px;border-radius:8px;white-space:nowrap}
-#door .mat{position:absolute;bottom:10px;left:16px;right:16px;height:16px;border-radius:8px;background:var(--grape-soft)}
+#door .mat{position:absolute;bottom:10px;left:14px;right:14px;height:18px;border-radius:5px;
+  background:repeating-linear-gradient(90deg,#8C6A4E 0 3px,#A6845F 3px 6px);box-shadow:0 2px 3px rgba(0,0,0,.25)}
 
 /* cushions */
 .cushion{position:absolute;width:160px;height:150px;z-index:2;cursor:pointer}
-.cushion .pad{position:absolute;left:6px;right:6px;bottom:6px;height:74px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 35%,var(--c1),var(--c2));box-shadow:0 6px 0 var(--c3),0 10px 14px rgba(58,39,64,.18)}
-.cushion .pad::after{content:"";position:absolute;inset:14px 26px;border-radius:50%;border:3px dashed rgba(255,255,255,.55)}
-.cushion .free{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-weight:800;font-size:12px;letter-spacing:.8px;
-  text-transform:uppercase;color:rgba(58,39,64,.45)}
+.cushion .pad{position:absolute;left:4px;right:4px;bottom:4px;height:82px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 42%,var(--c2) 0 40%,var(--c3) 47%,var(--c1) 59%,var(--c2) 77%,var(--c3) 100%);
+  box-shadow:0 9px 14px rgba(50,25,8,.32),inset 0 -6px 10px rgba(0,0,0,.14)}
+.cushion .pad::after{content:"";position:absolute;inset:17px 29px 15px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.32),rgba(255,255,255,0) 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px);
+  box-shadow:inset 0 5px 9px rgba(0,0,0,.24)}
+.cushion .free{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-weight:800;font-size:11px;letter-spacing:.8px;
+  text-transform:uppercase;color:rgba(40,20,30,.4)}
 .cushion .fur{position:absolute;inset:0;display:none}
 .cushion.furry .fur{display:block}
 .cushion.furry .free{display:none}
-.cushion .fur span{position:absolute;width:16px;height:8px;border-radius:50%;background:var(--wood-light);transform:rotate(var(--r))}
+.cushion .fur span{position:absolute;width:13px;height:2px;border-radius:2px;background:#C9A170;transform:rotate(var(--r));box-shadow:4px 3px 0 #B88B57,-3px 5px 0 #D8B98E}
 .cushion .tidy{position:absolute;top:34px;left:50%;transform:translateX(-50%);background:var(--paper);border-radius:12px;
   padding:5px 10px;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 rgba(58,39,64,.15);animation:bob 1.2s ease-in-out infinite}
 .cushion.occupied .free{display:none}
@@ -129,7 +143,7 @@ button{font-family:var(--body);cursor:pointer}
 
 /* counter */
 #counter{position:absolute;left:0;right:0;bottom:0;height:122px;z-index:4;
-  background:linear-gradient(var(--wood-light) 0 10px,var(--wood) 10px);box-shadow:0 -4px 0 var(--wood-dark) inset;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 23px),linear-gradient(#ECC79E 0 10px,#C98D5A 10px,#B07443);box-shadow:0 -4px 0 var(--wood-dark) inset,0 -3px 10px rgba(40,20,8,.25);
   display:flex;gap:10px;padding:16px 14px 12px;box-sizing:border-box}
 .station{flex:1;border:0;border-radius:14px;background:var(--paper);box-shadow:0 5px 0 var(--wood-dark);position:relative;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);transition:transform .08s}
@@ -189,7 +203,7 @@ input.t:focus{border-color:var(--grape);outline:none}
   background:linear-gradient(var(--grape) 0 34px,var(--grape-soft) 34px);box-shadow:0 5px 0 rgba(58,39,64,.12);transition:box-shadow .3s}
 #sophie .ttl{height:34px;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.5px}
 #sophie .throne{position:absolute;left:16px;right:16px;top:122px;height:40px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 35%,#B585D6,var(--grape));box-shadow:0 5px 0 var(--grape-deep),inset 0 0 0 4px var(--gold)}
+  background:radial-gradient(ellipse at 50% 30%,#B585D6,#6E3F91 70%,#4E2A68);box-shadow:0 6px 10px rgba(40,15,50,.35),inset 0 0 0 3px #E5AE30,inset 0 -5px 8px rgba(0,0,0,.25)}
 #sophie .art{position:absolute;left:25px;top:44px;width:120px;height:112px;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
 #sophie.wiggle .art{animation:wiggle .25s ease-in-out}
 #sophie .say{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:12px;font-weight:800;color:var(--grape-deep)}
@@ -215,6 +229,7 @@ input.t:focus{border-color:var(--grape);outline:none}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="pgDefs"></defs></svg>
 <div id="wrap">
   <div id="stage">
     <div id="hud">
@@ -270,47 +285,105 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- art ---------- */
 const COATS={
-  fawn:{fur:'#E9C28E',shade:'#D2A169',mask:'#2E2326',label:'Fawn'},
-  apricot:{fur:'#E6A564',shade:'#C98546',mask:'#2E2326',label:'Apricot'},
-  black:{fur:'#3D3538',shade:'#2A2326',mask:'#181315',label:'Black'},
-  silver:{fur:'#D3CDC4',shade:'#B3AA9F',mask:'#2E2A2C',label:'Silver'}
+  fawn:{light:'#F4DDB5',fur:'#E3BE88',shade:'#C39560',deep:'#8E6438',mask:'#221819',label:'Fawn'},
+  apricot:{light:'#F6CB9C',fur:'#E0A065',shade:'#BD7C43',deep:'#87532A',mask:'#221819',label:'Apricot'},
+  black:{light:'#655B5E',fur:'#3A3236',shade:'#251F22',deep:'#0F0C0D',mask:'#141012',label:'Black'},
+  silver:{light:'#EEE9E2',fur:'#CEC6BB',shade:'#A99F93',deep:'#7A7066',mask:'#29231F',label:'Silver'}
 };
-function pugSVG(coat,mood,vip){
-  const c=COATS[coat]||COATS.fawn;
-  const eye=(x)=>mood==='happy'
-    ? `<path d="M${x-8} 46 q8 -9 16 0" stroke="#1A1416" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
-    : `<circle cx="${x}" cy="45" r="10" fill="#fff"/><circle cx="${x}" cy="46" r="7.5" fill="#1A1416"/><circle cx="${x-2.6}" cy="43" r="2.6" fill="#fff"/>`;
-  let brows='';
-  if(mood==='grumpy') brows=`<path d="M32 31 L53 37" stroke="${c.mask}" stroke-width="4" stroke-linecap="round"/><path d="M88 31 L67 37" stroke="${c.mask}" stroke-width="4" stroke-linecap="round"/>`;
-  else if(mood==='worried') brows=`<path d="M34 37 L52 31" stroke="${c.mask}" stroke-width="3.5" stroke-linecap="round"/><path d="M86 37 L68 31" stroke="${c.mask}" stroke-width="3.5" stroke-linecap="round"/>`;
+(function(){
+  let d='';
+  for(const [k,c] of Object.entries(COATS)){
+    d+=`<radialGradient id="pg-head-${k}" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="${c.light}"/><stop offset=".55" stop-color="${c.fur}"/><stop offset="1" stop-color="${c.shade}"/></radialGradient>
+    <radialGradient id="pg-body-${k}" cx=".45" cy=".2" r=".9"><stop offset="0" stop-color="${c.light}"/><stop offset=".5" stop-color="${c.fur}"/><stop offset="1" stop-color="${c.deep}"/></radialGradient>
+    <radialGradient id="pg-mask-${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${c.mask}"/><stop offset=".6" stop-color="${c.mask}" stop-opacity=".93"/><stop offset="1" stop-color="${c.mask}" stop-opacity="0"/></radialGradient>`;
+  }
+  d+=`<radialGradient id="pg-eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7A4A2A"/><stop offset=".45" stop-color="#3D2214"/><stop offset="1" stop-color="#0E0605"/></radialGradient>
+  <radialGradient id="pg-nose" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5A5352"/><stop offset="1" stop-color="#0B0909"/></radialGradient>
+  <radialGradient id="pg-shadow"><stop offset="0" stop-color="#2B1A10" stop-opacity=".42"/><stop offset="1" stop-color="#2B1A10" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".5" stop-color="#E5AE30"/><stop offset="1" stop-color="#A8720E"/></linearGradient>
+  <linearGradient id="pg-velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9563BE"/><stop offset="1" stop-color="#4E2A68"/></linearGradient>
+  <linearGradient id="pg-tongue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A3B5"/><stop offset="1" stop-color="#D45F7C"/></linearGradient>
+  <linearGradient id="pg-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E979F"/><stop offset=".3" stop-color="#F2F5F7"/><stop offset=".6" stop-color="#B9C1C8"/><stop offset="1" stop-color="#7D868E"/></linearGradient>
+  <linearGradient id="pg-steel-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F777E"/><stop offset="1" stop-color="#C9D0D6"/></linearGradient>
+  <radialGradient id="pg-kib" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C08A57"/><stop offset="1" stop-color="#673C1D"/></radialGradient>
+  <linearGradient id="pg-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9ECFB"/><stop offset="1" stop-color="#3D9BD6"/></linearGradient>
+  <radialGradient id="pg-ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F0FA8A"/><stop offset=".55" stop-color="#C4DA34"/><stop offset="1" stop-color="#7F9A14"/></radialGradient>
+  <linearGradient id="pg-pack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEEF7"/><stop offset="1" stop-color="#7DC3DA"/></linearGradient>
+  <linearGradient id="pg-liner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5FAE98"/><stop offset=".5" stop-color="#A4E0CD"/><stop offset="1" stop-color="#4F9C86"/></linearGradient>
+  <radialGradient id="pg-frost" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFE6EF"/><stop offset="1" stop-color="#E77FA2"/></radialGradient>
+  <radialGradient id="pg-heart" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB8C9"/><stop offset="1" stop-color="#D9466F"/></radialGradient>`;
+  document.getElementById('pgDefs').innerHTML=d;
+})();
+function pugSVG(coat,mood,vip,collar){
+  const k=COATS[coat]?coat:'fawn',c=COATS[k];
+  const H=`url(#pg-head-${k})`,B=`url(#pg-body-${k})`,M=`url(#pg-mask-${k})`;
+  const eye=(x,side)=>{
+    let e=`<ellipse cx="${x}" cy="44" rx="10.6" ry="10.2" fill="#120A08"/><circle cx="${x}" cy="44" r="9" fill="url(#pg-eye)"/><circle cx="${x+side*.6}" cy="44.6" r="4.4" fill="#040202"/>
+      <path d="M${x+side*8} 47 q${-side*2} 3 ${-side*6} 3.4" stroke="#F3E9E2" stroke-width="1.5" fill="none" opacity=".6" stroke-linecap="round"/>
+      <ellipse cx="${x-2.8}" cy="40.6" rx="2.9" ry="2.2" fill="#fff" opacity=".92"/><circle cx="${x+3}" cy="47.6" r="1.1" fill="#fff" opacity=".5"/>`;
+    if(mood==='grumpy') e+=`<path d="M${x-12} ${side<0?37:43} L${x+12} ${side<0?43:37} L${x+12} 30 L${x-12} 30Z" fill="${c.shade}"/><path d="M${x-11} ${side<0?37.5:43} L${x+11} ${side<0?43:37.5}" stroke="${c.deep}" stroke-width="2.2" stroke-linecap="round"/>`;
+    else if(mood==='happy') e+=`<path d="M${x-12} 47.5 Q${x} 38 ${x+12} 47.5 L${x+12} 58 L${x-12} 58Z" fill="${c.shade}"/><path d="M${x-10} 47 Q${x} 39 ${x+10} 47" stroke="${c.deep}" stroke-width="1.4" fill="none" opacity=".8"/><path d="M${x-10} 40.5 Q${x} 31.5 ${x+10} 40.5" stroke="#0B0605" stroke-width="1.6" fill="none" opacity=".7"/>`;
+    else{ e+=`<path d="M${x-10} 41 Q${x} 31.5 ${x+10} 41" stroke="#0B0605" stroke-width="1.6" fill="none" opacity=".7"/>`;
+      if(mood==='worried') e+=`<path d="M${x-9} ${side<0?35:31} Q${x} 29.5 ${x+9} ${side<0?31:35}" stroke="${c.deep}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;}
+    return e;
+  };
   let mouth;
-  if(mood==='happy') mouth=`<path d="M48 63 q12 9 24 0" stroke="#0F0B0C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 66 q6 14 12 0z" fill="#F27D97"/>`;
-  else if(mood==='grumpy') mouth=`<path d="M51 69 q9 -6 18 0" stroke="#0F0B0C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  else mouth=`<path d="M51 63 q4.5 5 9 0 q4.5 5 9 0" stroke="#0F0B0C" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  const blush=mood==='happy'?`<circle cx="33" cy="60" r="6" fill="#F27D97" opacity=".45"/><circle cx="87" cy="60" r="6" fill="#F27D97" opacity=".45"/>`:'';
-  const crown=vip?`<path d="M45 20 L48 7 L55 14 L60 3 L65 14 L72 7 L75 20 Z" fill="#F4C542" stroke="#C9971C" stroke-width="2" stroke-linejoin="round"/>`:'';
-  const scarf=vip?`<path d="M34 74 Q60 84 86 74 L76 80 L60 96 L44 80Z" fill="#7A4A9E"/>`:'';
+  if(mood==='happy') mouth=`<path d="M47 65 q13 13 26 0 q-13 4 -26 0z" fill="#2A0F12"/><path d="M53.5 68 q6.5 15 13 0 q-6.5 3 -13 0z" fill="url(#pg-tongue)"/><path d="M60 69.5 v6.5" stroke="#B04862" stroke-width=".8"/>`;
+  else if(mood==='grumpy') mouth=`<path d="M47 70 q13 -8 26 0" stroke="#0A0606" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  else if(mood==='worried') mouth=`<path d="M52 68 q8 -2.5 16 0" stroke="#0A0606" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  else mouth=`<path d="M48 66 q6 4.5 12 0 q6 4.5 12 0" stroke="#0A0606" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  const blush=mood==='happy'?`<ellipse cx="34" cy="58" rx="6" ry="3.5" fill="#F27D97" opacity=".22"/><ellipse cx="86" cy="58" rx="6" ry="3.5" fill="#F27D97" opacity=".22"/>`:'';
+  const col=collar&&!vip?`<path d="M33 69 Q60 83 87 69 L87 74.5 Q60 88.5 33 74.5Z" fill="${collar}"/><path d="M33 69.6 Q60 83.6 87 69.6" stroke="#fff" stroke-width=".8" fill="none" opacity=".35"/><circle cx="60" cy="84" r="3.2" fill="url(#pg-gold)" stroke="#9A6A10" stroke-width=".5"/>`:'';
+  const scarf=vip?`<path d="M31 68 Q60 84 89 68 L89 75 Q60 91 31 75Z" fill="url(#pg-velvet)"/><path d="M31 68.6 Q60 84.6 89 68.6" stroke="#E5AE30" stroke-width="1.2" fill="none"/><path d="M55 84 L65 84 L60 93Z" fill="url(#pg-gold)"/><circle cx="60" cy="86" r="4" fill="url(#pg-gold)" stroke="#9A6A10" stroke-width=".6"/>`:'';
+  const crown=vip?`<path d="M43 19 L45.5 6 L52.5 13 L60 2.5 L67.5 13 L74.5 6 L77 19 Z" fill="url(#pg-gold)" stroke="#9A6A10" stroke-width=".8" stroke-linejoin="round"/>
+    <rect x="42.5" y="16.5" width="35" height="4.6" rx="1.8" fill="url(#pg-gold)" stroke="#9A6A10" stroke-width=".6"/>
+    <circle cx="51" cy="18.8" r="1.5" fill="#D8344F"/><circle cx="60" cy="18.8" r="1.7" fill="#2F7BD6"/><circle cx="69" cy="18.8" r="1.5" fill="#2EA36A"/>
+    <circle cx="45.5" cy="6" r="1.5" fill="#FFF8E8"/><circle cx="60" cy="2.6" r="1.7" fill="#FFF8E8"/><circle cx="74.5" cy="6" r="1.5" fill="#FFF8E8"/>`:'';
   return `<svg viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">
-    <path d="M90 74 c16 -4 18 -22 5 -23 c-9 -1 -10 10 -2 11" fill="none" stroke="${c.shade}" stroke-width="8" stroke-linecap="round"/>
-    <ellipse cx="60" cy="88" rx="38" ry="21" fill="${c.fur}"/>
-    <ellipse cx="42" cy="105" rx="10" ry="6" fill="${c.shade}"/><ellipse cx="78" cy="105" rx="10" ry="6" fill="${c.shade}"/>
-    <ellipse cx="60" cy="48" rx="37" ry="32" fill="${c.fur}"/>
-    <path d="M27 31 q-8 -15 9 -18 q6 8 4 17z" fill="${c.mask}"/><path d="M93 31 q8 -15 -9 -18 q-6 8 -4 17z" fill="${c.mask}"/>
-    <path d="M47 27 q13 -7 26 0" stroke="${c.shade}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M51 33 q9 -4 18 0" stroke="${c.shade}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    ${scarf}
-    <ellipse cx="60" cy="60" rx="21" ry="15.5" fill="${c.mask}"/>
-    <ellipse cx="60" cy="54" rx="7.5" ry="4.8" fill="#0D0A0B"/><ellipse cx="57.5" cy="52.6" rx="2" ry="1.2" fill="#fff" opacity=".5"/>
-    ${eye(42)}${eye(78)}${brows}${mouth}${blush}${crown}
+    <ellipse cx="60" cy="106" rx="46" ry="7.5" fill="url(#pg-shadow)"/>
+    <path d="M85 74 c12 -2 16 -14 8 -19 c-7 -4 -14 3 -9 8 c3 3 8 0 6 -3" fill="none" stroke="${c.deep}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M85 74 c12 -2 16 -14 8 -19 c-7 -4 -14 3 -9 8 c3 3 8 0 6 -3" fill="none" stroke="${c.fur}" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="29" cy="93" rx="13" ry="13.5" fill="${B}"/><ellipse cx="91" cy="93" rx="13" ry="13.5" fill="${B}"/>
+    <ellipse cx="25" cy="105" rx="8" ry="3.4" fill="${c.shade}"/><ellipse cx="95" cy="105" rx="8" ry="3.4" fill="${c.shade}"/>
+    <path d="M33 64 C23 75 21 92 25 103 C32 108.5 88 108.5 95 103 C99 92 97 75 87 64 Z" fill="${B}"/>
+    <path d="M36 92 C40 99 42 103 41 106" stroke="${c.deep}" stroke-width="1.2" fill="none" opacity=".35"/><path d="M84 92 C80 99 78 103 79 106" stroke="${c.deep}" stroke-width="1.2" fill="none" opacity=".35"/>
+    <ellipse cx="60" cy="84" rx="16" ry="14" fill="${c.light}" opacity=".5"/>
+    <path d="M47 80 C45 90 45 98 46 104 L55 104 C55 96 55.5 88 54.5 80Z" fill="${B}"/><path d="M73 80 C75 90 75 98 74 104 L65 104 C65 96 64.5 88 65.5 80Z" fill="${B}"/>
+    <path d="M55 82 C55.5 90 55 98 55 104" stroke="${c.deep}" stroke-width="1" fill="none" opacity=".4"/><path d="M65 82 C64.5 90 65 98 65 104" stroke="${c.deep}" stroke-width="1" fill="none" opacity=".4"/>
+    <ellipse cx="50.5" cy="104.5" rx="7.2" ry="3.7" fill="${c.fur}"/><ellipse cx="69.5" cy="104.5" rx="7.2" ry="3.7" fill="${c.fur}"/>
+    <path d="M48 103 v3 M51 102.8 v3.2 M54 103 v3 M66 103 v3 M69 102.8 v3.2 M72 103 v3" stroke="${c.deep}" stroke-width=".8" opacity=".55"/>
+    <path d="M56 75 l-1 4 M60 74 v4 M64 75 l1 4 M57.5 83 l-1 3 M62.5 83 l1 3 M50 90 l-.6 3 M70 90 l.6 3" stroke="${c.shade}" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+    <ellipse cx="60" cy="45" rx="35.5" ry="31" fill="${H}"/>
+    <ellipse cx="39" cy="60" rx="15" ry="11.5" fill="${H}"/><ellipse cx="81" cy="60" rx="15" ry="11.5" fill="${H}"/>
+    ${col}${scarf}
+    <ellipse cx="60" cy="58.5" rx="28" ry="20.5" fill="${M}"/>
+    <ellipse cx="42" cy="44" rx="13" ry="12" fill="${M}" opacity=".75"/><ellipse cx="78" cy="44" rx="13" ry="12" fill="${M}" opacity=".75"/>
+    <g transform="translate(7 3) rotate(-12 22 28)"><path d="M27.5 23.5 C19 17 12.5 21.5 14 31 C15 36.5 21.5 37.5 26.5 33.5 C30.5 30.5 31.5 26.5 27.5 23.5Z" fill="${c.mask}"/><path d="M25 25 C19 21 16 25 16.5 30" stroke="#fff" stroke-width="1" fill="none" opacity=".14"/></g>
+    <g transform="translate(-7 3) rotate(12 98 28)"><path d="M92.5 23.5 C101 17 107.5 21.5 106 31 C105 36.5 98.5 37.5 93.5 33.5 C89.5 30.5 88.5 26.5 92.5 23.5Z" fill="${c.mask}"/><path d="M95 25 C101 21 104 25 103.5 30" stroke="#fff" stroke-width="1" fill="none" opacity=".14"/></g>
+    <path d="M60 17 c-4.5 4 -4.5 10 0 13.5 c4.5 -3.5 4.5 -9.5 0 -13.5z" fill="${c.mask}" opacity=".5"/>
+    <path d="M43 26 q17 -9 34 0" stroke="${c.deep}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>
+    <path d="M46.5 31.5 q13.5 -6.5 27 0" stroke="${c.deep}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+    <path d="M40 36 q-3 -3 -1 -7 M80 36 q3 -3 1 -7" stroke="${c.deep}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".4"/>
+    ${eye(42,-1)}${eye(78,1)}
+    <path d="M43.5 52.5 q16.5 -10 33 0" stroke="#000" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".4"/>
+    <path d="M44.5 51 q15.5 -9 31 0" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".16"/>
+    <path d="M52.5 55.5 q7.5 -4.5 15 0 q0 5.5 -7.5 7.5 q-7.5 -2 -7.5 -7.5z" fill="url(#pg-nose)"/>
+    <path d="M55 57.5 q1.6 -1.2 3.2 .5 M65 57.5 q-1.6 -1.2 -3.2 .5" stroke="#000" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="57.5" cy="55.6" rx="2.4" ry=".9" fill="#fff" opacity=".35"/>
+    <path d="M60 62.8 v3" stroke="#000" stroke-width="1"/>
+    ${mouth}
+    <circle cx="49" cy="62.5" r=".7" fill="#000" opacity=".5"/><circle cx="46.5" cy="60.5" r=".7" fill="#000" opacity=".5"/><circle cx="71" cy="62.5" r=".7" fill="#000" opacity=".5"/><circle cx="73.5" cy="60.5" r=".7" fill="#000" opacity=".5"/>
+    ${blush}${crown}
   </svg>`;
 }
+const BOWL=`<ellipse cx="20" cy="34" rx="15" ry="2.6" fill="#000" opacity=".16"/><path d="M4 20 L8.5 31 Q20 36 31.5 31 L36 20Z" fill="url(#pg-steel)"/><ellipse cx="20" cy="20" rx="16" ry="5" fill="url(#pg-steel)"/><ellipse cx="20" cy="20" rx="13" ry="3.6" fill="url(#pg-steel-in)"/>`;
 const ICON={
-  kibble:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="18" r="4" fill="#9C6840"/><circle cx="20" cy="15.5" r="4" fill="#B57A4C"/><circle cx="27" cy="18" r="4" fill="#9C6840"/><path d="M5 20 h30 l-3.5 11 q-1 3 -4 3 h-15 q-3 0 -4 -3z" fill="#D4544E"/><ellipse cx="20" cy="20" rx="15" ry="3" fill="#B8433F"/></svg>`,
-  water:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C20 4 8 18 8 26 a12 12 0 0 0 24 0 C32 18 20 4 20 4z" fill="#4AA8E0"/><ellipse cx="15" cy="25" rx="2.6" ry="4.4" fill="#fff" opacity=".6"/></svg>`,
-  toy:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="14" fill="#A6D44E"/><path d="M8 14 q12 9 24 0" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M8 28 q12 -9 24 0" stroke="#fff" stroke-width="2.6" fill="none"/></svg>`,
-  wipe:`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="11" width="26" height="22" rx="5" fill="#8FD0E3"/><path d="M6 19 q6.5 -4 13 0 t13 0" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M6 26 q6.5 -4 13 0 t13 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6"/><path d="M33 4 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#F4C542"/></svg>`,
-  cake:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 22 h20 l-3 13 h-14z" fill="#7FC4B0"/><path d="M15 22 l1 13 M20 22 v13 M25 22 l-1 13" stroke="#fff" stroke-width="1.6" opacity=".7"/><path d="M8 23 q0 -13 12 -13 q12 0 12 13z" fill="#F7A8C4"/><circle cx="20" cy="9" r="3.8" fill="#D4544E"/></svg>`,
-  rub:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35 C5 25 3 16 7.5 11 c4.5 -5 10.5 -3 12.5 2 c2 -5 8 -7 12.5 -2 c4.5 5 2.5 14 -12.5 24z" fill="#F27D97"/></svg>`
+  kibble:`<svg viewBox="0 0 40 40" aria-hidden="true">${BOWL}${[[12,18.5,3],[16,16.5,3.2],[21,15.5,3.3],[26,16.8,3],[29,19,2.6],[14.5,20.5,2.6],[19.5,19.5,3],[24.5,19.8,3],[20,12.6,2.8],[25,13.2,2.4],[15.5,13.6,2.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#pg-kib)"/>`).join('')}</svg>`,
+  water:`<svg viewBox="0 0 40 40" aria-hidden="true">${BOWL}<ellipse cx="20" cy="20.6" rx="12.6" ry="3.2" fill="url(#pg-water)"/><path d="M11.5 20.2 q4 -1.4 8 0" stroke="#fff" stroke-width="1" fill="none" opacity=".75"/><path d="M20 3 C20 3 14.5 9.5 14.5 12.5 a5.5 5.5 0 0 0 11 0 C25.5 9.5 20 3 20 3z" fill="url(#pg-water)"/><ellipse cx="18" cy="12.5" rx="1.2" ry="2" fill="#fff" opacity=".7"/></svg>`,
+  toy:`<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="35.5" rx="11" ry="2.2" fill="#000" opacity=".16"/><circle cx="20" cy="20" r="14" fill="url(#pg-ball)"/><path d="M7.5 13.5 C14 18 14 26 8.5 30.5" stroke="#F8F8EE" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M32.5 9.5 C26 14 26 24 31.5 28.5" stroke="#F8F8EE" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="15" cy="13" rx="4.2" ry="2.6" fill="#fff" opacity=".35"/></svg>`,
+  wipe:`<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="35.5" rx="15" ry="2.2" fill="#000" opacity=".14"/><rect x="5" y="14" width="30" height="20" rx="5" fill="url(#pg-pack)"/><rect x="5" y="14" width="30" height="5" rx="2.5" fill="#fff" opacity=".35"/><ellipse cx="20" cy="18.5" rx="8" ry="3" fill="#4E9FB9"/><path d="M14 18.5 C14 10 18 6 21 3.5 C23 8 27 10 26 18.5Z" fill="#FFFFFF" stroke="#CFE3EA" stroke-width=".8"/><path d="M17 15 q3 -5 5 -8" stroke="#DCEBF0" stroke-width="1" fill="none"/><path d="M10 28 h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg>`,
+  cake:`<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="10" ry="1.8" fill="#000" opacity=".16"/><path d="M10 22 L13 35 L27 35 L30 22Z" fill="url(#pg-liner)"/><path d="M14 22 l1.6 13 M18 22 l.8 13 M22 22 l-.8 13 M26 22 l-1.6 13" stroke="#3E8A75" stroke-width=".7" opacity=".6"/><path d="M8 23 C7 17 12 14 15 14 C15 10 19 8 22 9 C26 9 28 12 27 14 C31 15 33 19 32 23 Q20 26.5 8 23Z" fill="url(#pg-frost)"/><path d="M12 19 q8 3 17 -1" stroke="#fff" stroke-width="1" fill="none" opacity=".55"/><g transform="translate(20 9) rotate(-20)" fill="#D9A15F" stroke="#B07A3C" stroke-width=".5"><rect x="-6" y="-1.6" width="12" height="3.2" rx="1.2"/><circle cx="-6" cy="-1.7" r="2"/><circle cx="-6" cy="1.7" r="2"/><circle cx="6" cy="-1.7" r="2"/><circle cx="6" cy="1.7" r="2"/></g></svg>`,
+  rub:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35 C5 25 3 16 7.5 11 c4.5 -5 10.5 -3 12.5 2 c2 -5 8 -7 12.5 -2 c4.5 5 2.5 14 -12.5 24z" fill="url(#pg-heart)"/><ellipse cx="12.5" cy="14.5" rx="3.2" ry="2" fill="#fff" opacity=".5" transform="rotate(-30 12.5 14.5)"/></svg>`
 };
 const BONE=`<svg class="bone" viewBox="0 0 40 24" aria-hidden="true"><path d="M9 4a5 5 0 0 0-4 8.5A5 5 0 0 0 9 20a5 5 0 0 0 5-3h12a5 5 0 0 0 5 3 5 5 0 0 0 4-7.5A5 5 0 0 0 31 4a5 5 0 0 0-5 3H14a5 5 0 0 0-5-3z" fill="#F4C542"/></svg>`;
 const STAR=(on)=>`<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3l6.6 14 15.4 2-11.3 10.6 2.9 15.2L25 37.4 11.4 44.8l2.9-15.2L3 19l15.4-2z" fill="${on?'#F4C542':'#E3D6EC'}" stroke="${on?'#C9971C':'#CDB7E0'}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
@@ -325,7 +398,7 @@ const NEEDS={
 };
 const STATIONS=['kibble','water','toy','wipe','cake'];
 const NAMES=['Waffles','Noodle','Peaches','Gizmo','Mochi','Otis','Lulu','Bean','Frank','Pickles','Doug','Rosie','Tater','Muffin','Ziggy','Louise','Pretzel','Boots','Hank','Olive','Meatball','Duchess','Gus','Pancake'];
-const CUSHION_COLORS=[['#E6D3F3','#C9A9E3','#A985C7'],['#FFE0B8','#F6BF83','#D99A5C'],['#CFEAF6','#9FD0E6','#77B0CB'],['#FFD3DE','#F4A7BC','#D9849C'],['#DDF0C9','#B6DB93','#8DBB6A'],['#FFF0B5','#F2D774','#CDB24E']];
+const CUSHION_COLORS=[['#DCCBE8','#B79BCF','#86689F'],['#F2D6B4','#D9AE7E','#A97D52'],['#CFE0E8','#97BACB','#66899B'],['#F0CFD4','#D69EA8','#A66E7A'],['#D7E5C9','#A9C58E','#77955F'],['#EEE3BE','#D3BF7E','#A28E4F']];
 
 const UPGRADES=[
   {id:'cushion',name:'Extra cushion',desc:'Seat one more pug at a time.',costs:[120,260]},
@@ -496,7 +569,7 @@ function newDay(){
     const col=CUSHION_COLORS[i%CUSHION_COLORS.length];
     const el=document.createElement('div');el.className='cushion';el.style.left=x+'px';el.style.top=y+'px';
     el.style.setProperty('--c1',col[0]);el.style.setProperty('--c2',col[1]);el.style.setProperty('--c3',col[2]);
-    let fur='';for(let k=0;k<7;k++)fur+=`<span style="left:${30+Math.random()*90}px;top:${86+Math.random()*34}px;--r:${Math.random()*180}deg"></span>`;
+    let fur='';for(let k=0;k<9;k++)fur+=`<span style="left:${30+Math.random()*90}px;top:${86+Math.random()*34}px;--r:${Math.random()*180}deg"></span>`;
     el.innerHTML=`<div class="pad"></div><div class="free">Free</div><div class="fur">${fur}<div class="tidy">Tap to tidy</div></div>`;
     el.addEventListener('pointerdown',e=>{e.preventDefault();onCushion(i)});
     box.appendChild(el);
@@ -523,11 +596,11 @@ function genNeeds(vip){
 function setPos(p,x,y){p.x=x;p.y=y;p.el.style.transform=`translate(${x}px,${y}px)`}
 function spawnPug(vip){
   const p={id:g.nextId++,vip,coat:vip?save.coat:pick(Object.keys(COATS)),name:vip?save.pugName:pick(NAMES),
-    state:'queue',patience:100,needs:genNeeds(vip),need:null,rubs:0,timer:0,cushion:-1,mood:'ok',total:0};
+    state:'queue',patience:100,needs:genNeeds(vip),need:null,rubs:0,timer:0,cushion:-1,mood:'ok',total:0,collar:vip?null:pick(['#C8433F','#2F6FB3','#2E8A5C','#D98C2B','#6A3F8E','#D65A8A','#3B3B3B'])};
   p.total=p.needs.length;
   const el=document.createElement('div');el.className='pug idle'+(vip?' vip':'');
   el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',`${p.name} the pug`);
-  el.innerHTML=`<div class="tag">${vip?'♛ ':''}${esc(p.name)}</div><div class="art">${pugSVG(p.coat,'ok',vip)}</div><div class="bubble" hidden></div><div class="pat"><i></i></div>`;
+  el.innerHTML=`<div class="tag">${vip?'♛ ':''}${esc(p.name)}</div><div class="art">${pugSVG(p.coat,'ok',vip,p.collar)}</div><div class="bubble" hidden></div><div class="pat"><i></i></div>`;
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();onPug(p)});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPug(p)}});
   p.el=el;stage.appendChild(el);
@@ -538,7 +611,7 @@ function spawnPug(vip){
   if(vip) toast(`${save.pugName} is here! VIP pugs tip triple.`,2800);
 }
 function reflowQueue(){g.queue.forEach((p,i)=>setPos(p,30,QUEUE_Y[i]))}
-function setMood(p,m){if(p.mood===m)return;p.mood=m;p.el.querySelector('.art').innerHTML=pugSVG(p.coat,m,p.vip)}
+function setMood(p,m){if(p.mood===m)return;p.mood=m;p.el.querySelector('.art').innerHTML=pugSVG(p.coat,m,p.vip,p.collar)}
 function showBubble(p){
   const b=p.el.querySelector('.bubble');b.hidden=false;
   let html=ICON[p.need];
