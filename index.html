@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A cozy click-and-serve game: seat snorty pug guests, feed them, rub their bellies, and tidy the cushions.">
+<meta name="description" content="Sophie's Pug Parlor: a cozy click-and-serve game. Seat snorty pug guests, feed them, rub their bellies, and keep Sophie happy.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Pug Parlor</title>
+<title>Sophie's Pug Parlor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,9 +118,9 @@ button{font-family:var(--body);cursor:pointer}
 #d-rug{left:200px;top:120px;width:560px;height:340px;border-radius:50%;background:
   radial-gradient(circle at 50% 50%,transparent 60%,rgba(122,74,158,.18) 61% 64%,transparent 65%),
   rgba(255,255,255,.35);z-index:1}
-#d-lights{left:180px;top:58px;width:600px;height:40px;z-index:1}
-#d-plant{right:24px;top:318px;width:90px;height:150px;z-index:2}
-#d-portrait{right:118px;top:300px;width:58px;height:66px;z-index:2;background:var(--wood);border-radius:6px;padding:5px;box-sizing:border-box;
+#d-lights{left:236px;top:58px;width:544px;height:40px;z-index:1}
+#d-plant{left:172px;top:368px;width:62px;height:104px;z-index:1}
+#d-portrait{left:186px;top:58px;width:44px;height:40px;z-index:2;background:var(--wood);border-radius:6px;padding:5px;box-sizing:border-box;
   box-shadow:0 3px 0 var(--wood-dark)}
 #d-portrait .in{width:100%;height:100%;background:var(--grape-soft);border-radius:3px;display:grid;place-items:center;overflow:hidden}
 #d-sign{left:340px;top:14px;z-index:7;font-family:var(--display);font-weight:800;font-size:22px;color:#FFE3EC;
@@ -184,6 +184,23 @@ input.t:focus{border-color:var(--grape);outline:none}
 .item .btn{padding:7px 12px;font-size:14px;align-self:flex-start}
 .sec{font-family:var(--display);font-weight:800;color:var(--grape-deep);font-size:18px;margin-top:8px}
 
+.slot{width:40px;height:40px}
+#sophie{position:absolute;right:12px;top:262px;width:170px;height:206px;z-index:3;border-radius:16px;cursor:pointer;
+  background:linear-gradient(var(--grape) 0 34px,var(--grape-soft) 34px);box-shadow:0 5px 0 rgba(58,39,64,.12);transition:box-shadow .3s}
+#sophie .ttl{height:34px;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.5px}
+#sophie .throne{position:absolute;left:16px;right:16px;top:122px;height:40px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#B585D6,var(--grape));box-shadow:0 5px 0 var(--grape-deep),inset 0 0 0 4px var(--gold)}
+#sophie .art{position:absolute;left:25px;top:44px;width:120px;height:112px;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
+#sophie.wiggle .art{animation:wiggle .25s ease-in-out}
+#sophie .say{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:12px;font-weight:800;color:var(--grape-deep)}
+#sophie .love{position:absolute;left:14px;right:14px;bottom:12px;height:12px;border-radius:7px;background:#fff;overflow:hidden}
+#sophie .love i{display:block;height:100%;width:0;background:var(--blush);border-radius:7px;transition:width .2s}
+#sophie.blessing{box-shadow:0 0 0 4px var(--gold),0 0 34px 10px rgba(244,197,66,.75)}
+#sophie.blessing .love i{background:var(--gold)}
+#sophie.napping .art{animation:none}
+#blessGlow{position:absolute;left:0;right:0;top:56px;bottom:122px;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(ellipse at 50% 55%,rgba(244,197,66,.38),rgba(244,197,66,0) 70%)}
+#stage.blessed #blessGlow{opacity:1}
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.98)}}
 @keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(7deg)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -201,7 +218,7 @@ input.t:focus{border-color:var(--grape);outline:none}
 <div id="wrap">
   <div id="stage">
     <div id="hud">
-      <div class="logo"><span id="hudPug"></span>Pug Parlor</div>
+      <div class="logo"><span id="hudPug"></span>Sophie's Pug Parlor</div>
       <div class="chip" id="dayChip">Day 1</div>
       <div class="meter"><div class="lbl"><span>Parlor hours</span><span id="clockTxt">9:00 am</span></div><div class="bar" id="clockBar"><i></i></div></div>
       <div class="meter"><div class="lbl"><span>Today's treats</span><span id="goalTxt">0 / 105</span></div><div class="bar" id="goalBar"><i></i></div></div>
@@ -231,12 +248,17 @@ input.t:focus{border-color:var(--grape);outline:none}
       <div id="combo"></div>
     </div>
 
+    <div id="sophie" role="button" tabindex="0" aria-label="Cuddle Sophie">
+      <div class="ttl">♛ Sophie</div><div class="throne"></div><div class="art" id="sophieArt"></div>
+      <div class="say" id="sophieSay">Tap for cuddles</div><div class="love"><i id="loveBar"></i></div>
+    </div>
+    <div id="blessGlow"></div>
     <div id="counter"></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
   </div>
 </div>
-<p class="hint">Keys <kbd>1</kbd>–<kbd>5</kbd> grab from the counter. On a phone, turn it sideways for bigger pugs.</p>
+<p class="hint">Keys <kbd>1</kbd>–<kbd>5</kbd> grab from the counter. On a phone, turn it sideways for bigger pugs.<br>Pug sounds are public-domain (CC0) recordings from Freesound.</p>
 
 <script>
 (function(){
@@ -310,7 +332,8 @@ const UPGRADES=[
   {id:'hands',name:'Treat apron',desc:'Carry 3 things at once instead of 2.',costs:[150]},
   {id:'comfy',name:'Memory-foam stuffing',desc:'Pugs stay patient 15% longer.',costs:[100,220]},
   {id:'radio',name:'Snore-wave radio',desc:'Calming tunes. +25% tips from every pug.',costs:[140,300]},
-  {id:'oven',name:'Turbo pupcake oven',desc:'Bakes faster and holds two trays.',costs:[180],minDay:4}
+  {id:'oven',name:'Turbo pupcake oven',desc:'Bakes faster and holds two trays.',costs:[180],minDay:4},
+  {id:'love',name:"Sophie's velvet brush",desc:"Cuddles fill Sophie's love meter almost twice as fast.",costs:[160]}
 ];
 const DECOR=[
   {id:'rug',name:'Big round rug',cost:60},
@@ -322,13 +345,13 @@ const DECOR=[
 
 /* ---------- save ---------- */
 const KEY='pugParlor.v1';
-function defaultSave(){return {day:1,wallet:0,up:{cushion:0,hands:0,comfy:0,oven:0,radio:0},decor:{},pugName:'Biscuit',coat:'fawn',started:false}}
+function defaultSave(){return {day:1,wallet:0,up:{cushion:0,hands:0,comfy:0,oven:0,radio:0,love:0},decor:{},pugName:'Sophie',coat:'fawn',started:false,cuddles:0}}
 function loadSave(){
   try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.day){const d=defaultSave(); return Object.assign(d,s,{up:Object.assign(d.up,s.up||{}),decor:s.decor||{}});}}catch(e){}
   return defaultSave();
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
-let save=loadSave();
+let save=loadSave();save.pugName='Sophie';
 
 /* Pug voice: sample-by-sample synthesis. A snort is a train of short breath-noise pulses
    (the soft palate rattling 40-70 times a second) shaped by nasal resonances in the midrange,
@@ -388,6 +411,7 @@ const PugVoice=(function(){
 })();
 
 /* ---------- sound ---------- */
+const SPRITE={"snort":[[0,0.62],[0.67,0.68],[1.4,0.42],[1.87,0.34],[2.26,0.6],[2.91,0.38],[3.34,0.48],[3.87,0.54],[4.4599,0.36],[4.8699,0.42],[5.3399,0.4]],"snore":[[5.7899,1.04],[6.8799,1.04],[7.9699,0.9],[8.9199,1.18],[10.1499,0.88],[11.0798,1.12]],"grunt":[[12.2498,0.8],[13.0998,0.7],[13.8498,1.02],[14.9198,0.6]],"sniff":[[15.5698,0.34],[15.9598,0.34],[16.3498,0.3]]};
 const sfx={ctx:null,on:true,
   init(){
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -404,13 +428,22 @@ const sfx={ctx:null,on:true,
   build(){const sr=this.ctx.sampleRate,b={};
     for(const [k,n] of [['snort',6],['sniff',4],['sniff1',4],['snore',3],['grunt',3]]){b[k]=[];
       for(let i=0;i<n;i++){const d=PugVoice.render(k,sr),buf=this.ctx.createBuffer(1,d.length,sr);buf.getChannelData(0).set(d);b[k].push(buf)}}
-    this.bank=b},
+    this.bank=b;this.loadReal()},
   ok(){return this.on&&this.ctx&&this.ctx.state==='running'},
   voice(kind,vol,rate){if(!this.on||!this.ctx)return;
     if(this.ctx.state!=='running'){try{this.ctx.resume().then(()=>{if(this.ctx.state==='running')this.voice(kind,vol,rate)}).catch(()=>{})}catch(e){}return}
     if(!this.bank)this.build();
-    const s=this.ctx.createBufferSource();s.buffer=pick(this.bank[kind]);s.playbackRate.value=rate||(.9+Math.random()*.22);
-    const g=this.ctx.createGain();g.gain.value=vol;s.connect(g).connect(this.master);s.start()},
+    if(kind==='sniff'&&this.real){const n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++)this.play(pick(this.bank.sniff1),vol,rate,this.ctx.currentTime+i*.17);return}
+    this.play(pick(this.bank[kind]),vol,rate,0)},
+  play(buf,vol,rate,when){const s=this.ctx.createBufferSource();s.buffer=buf;s.playbackRate.value=rate||(this.real?.94+Math.random()*.12:.9+Math.random()*.22);
+    const g=this.ctx.createGain();g.gain.value=vol;s.connect(g).connect(this.master);s.start(when||0)},
+  /* real recordings (CC0, Freesound) packed in pug-sounds.wav; the synthesized voices above stay as a fallback */
+  loadReal(){if(this.realLoading)return;this.realLoading=true;
+    fetch('pug-sounds.wav').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>this.ctx.decodeAudioData(a,ok,no))).then(ab=>{
+      const sr=ab.sampleRate,src=ab.getChannelData(0);
+      const cut=([t,d])=>{const a=Math.floor(t*sr),n=Math.floor(d*sr),b=this.ctx.createBuffer(1,n,sr);b.getChannelData(0).set(src.subarray(a,a+n));return b};
+      for(const k of ['snort','snore','grunt'])this.bank[k]=SPRITE[k].map(cut);
+      this.bank.sniff1=SPRITE.sniff.map(cut);this.real=true;document.documentElement.dataset.realSounds='1'}).catch(()=>{})},
   snort(){this.voice('snort',.8)},
   snuffle(n){n&&n<=2?this.voice('sniff1',.55):this.voice('sniff',.55)},
   snore(){this.voice('snore',.65)},
@@ -456,7 +489,7 @@ function newDay(){
   clearStage();
   const n=4+save.up.cushion, pos=cushionLayout(n);
   g={t:0,closed:false,running:true,earned:0,happy:0,lost:0,pugs:[],queue:[],cush:[],hands:[],combo:0,lastServe:-99,
-     spawnIn:1.2,ambient:2.5,vipAt:18+Math.random()*42,vipDone:false,ended:false,nextId:1,
+     spawnIn:1.2,ambient:2.5,vipAt:999,vipDone:true,love:0,bless:0,nap:0,lastCuddle:-9,ended:false,nextId:1,
      oven:Array.from({length:ovenTrays()},()=>({state:'idle',t:0})),hint:{seat:false,serve:false,tidy:false,rub:false}};
   const box=$('#cushions');box.innerHTML='';
   pos.forEach(([x,y],i)=>{
@@ -470,7 +503,7 @@ function newDay(){
     g.cush.push({x,y,pug:null,furry:false,el});
   });
   renderCounter();renderHands();renderHud();
-  $('#combo').textContent='';
+  $('#combo').textContent='';stage.classList.remove('blessed');sophieMood='';renderSophie();
   if(save.day===1) toast('A pug is coming in! Tap it at the door to seat it.',3500);
   else if(save.day===2) toast('New today: squeaky balls!',3000);
   else if(save.day===3) toast('New today: wrinkle wipes. Pugs love a clean face.',3200);
@@ -551,10 +584,11 @@ function serve(p){
 }
 function finish(p){
   const comboM=1+.2*(g.combo-1);
-  let pay=Math.round((p.total*8+Math.round(p.patience/10))*comboM*tipMult()*(p.vip?3:1));
+  let pay=Math.round((p.total*8+Math.round(p.patience/10))*comboM*tipMult()*(p.vip?3:1)*(g.bless>0?2:1));
   g.earned+=pay;save.wallet+=pay;g.happy++;
   floatAt(p.x+20,p.y-6,`+${pay}`,'var(--gold-deep)');sfx.coin();
   leave(p,true);renderHud();
+  if(!g.bless&&!g.nap){g.love=Math.min(100,g.love+6);if(g.love>=100)bless()}
 }
 function leave(p,happy){
   if(p.cushion>=0){const c=g.cush[p.cushion];c.pug=null;c.furry=true;c.el.classList.remove('occupied');c.el.classList.add('furry');p.cushion=-1;
@@ -566,6 +600,32 @@ function leave(p,happy){
   setPos(p,-150,p.y);
   setTimeout(()=>{p.el.remove();g&&(g.pugs=g.pugs.filter(q=>q!==p))},700);
 }
+let sophieMood='',sophieHappyT=0;
+function renderSophie(){
+  const el=$('#sophie'),bl=g&&g.bless>0,nap=g&&g.nap>0;
+  const mood=(nap||bl||performance.now()<sophieHappyT)?'happy':'ok';
+  if(mood!==sophieMood){sophieMood=mood;$('#sophieArt').innerHTML=pugSVG(save.coat,mood,true)}
+  el.classList.toggle('blessing',!!bl);el.classList.toggle('napping',!!nap);
+  $('#loveBar').style.width=(bl?g.bless/12*100:(g?g.love:0))+'%';
+  $('#sophieSay').textContent=bl?`Blessing: ${Math.ceil(g.bless)}s`:nap?'Zzz… royal nap':(g&&g.love>=70)?'Almost there!':'Tap for cuddles';
+}
+function onSophie(){
+  const el=$('#sophie');el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle');
+  if(!g||!g.running||paused){sfx.snuffle(1);return}
+  if(g.t-g.lastCuddle<.25)return;g.lastCuddle=g.t;
+  if(g.nap>0){sfx.snore();toast('Shh. Sophie is napping after her big blessing.',1500);return}
+  save.cuddles=(save.cuddles||0)+1;sophieHappyT=performance.now()+900;
+  floatAt(840+Math.random()*30,300,'♥','var(--blush)');sfx.snuffle(1);
+  if(!g.bless){g.love=Math.min(100,g.love+(save.up.love?14:8));if(g.love>=100)bless()}
+  renderSophie();
+}
+function bless(){
+  g.love=0;g.bless=12;sfx.snort();setTimeout(()=>sfx.coin(),300);
+  for(const p of g.pugs)if(p.state!=='leaving'){p.patience=Math.min(100,p.patience+40);floatAt(p.x+50,p.y+6,'✦','var(--gold-deep)')}
+  stage.classList.add('blessed');toast('Sophie approves! Every pug calms down and tips double.',2800);persist();renderSophie();
+}
+$('#sophie').addEventListener('pointerdown',e=>{e.preventDefault();onSophie()});
+$('#sophie').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSophie()}});
 function puff(p,txt){const f=document.createElement('div');f.className='float puff';f.textContent=txt;f.style.left=(p.x+64)+'px';f.style.top=(p.y+30)+'px';stage.appendChild(f);setTimeout(()=>f.remove(),1150);
   if(p.state!=='need'||p.need!=='rub'){p.el.classList.remove('wiggle');void p.el.offsetWidth;p.el.classList.add('wiggle')}}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
@@ -646,7 +706,7 @@ function update(dt){
       else if(g.spawnIn<=0){if(g.queue.length<3)spawnPug(false);g.spawnIn=spawnGap()}
     }
   }
-  const rate=drainRate();
+  const rate=drainRate()*(g.bless>0?.5:1);
   for(const p of g.pugs.slice()){
     if(p.state==='queue'){p.patience-=rate*.5*dt;if(p.patience<=0){leave(p,false);continue}}
     else if(p.state==='settling'||p.state==='happy'){p.timer-=dt;if(p.timer<=0)nextNeed(p)}
@@ -656,10 +716,15 @@ function update(dt){
     bar.style.background=p.patience>55?'var(--good)':p.patience>25?'var(--warn)':'var(--bad)';
     if(p.state!=='happy')setMood(p,p.patience>55?'ok':p.patience>25?'worried':'grumpy');
   }
+  if(g.bless>0){g.bless-=dt;if(g.bless<=0){g.bless=0;g.nap=15;stage.classList.remove('blessed');toast('Sophie is taking a royal nap. Cuddles resume soon.',2200)}}
+  else if(g.nap>0){g.nap-=dt;if(g.nap<=0){g.nap=0;toast('Sophie is awake and ready for cuddles!',1800)}}
+  renderSophie();
   g.ambient-=dt;
   if(g.ambient<=0){g.ambient=1.6+Math.random()*2.6;
     const cand=g.pugs.filter(p=>p.state!=='leaving');
-    if(cand.length){const p=pick(cand),roll=Math.random();
+    if(Math.random()<.3||!cand.length){const S={x:790,y:300,el:$('#sophie'),state:''};
+      if(g.nap>0){sfx.snore();puff(S,'zzz-snrk')}else if(Math.random()<.6){sfx.snort();puff(S,'snort!')}else{sfx.snuffle();puff(S,'sniff sniff')}}
+    else if(cand.length){const p=pick(cand),roll=Math.random();
       if(p.mood==='grumpy'){sfx.grunt();puff(p,'hmph')}
       else if(roll<.5){sfx.snort();puff(p,'snort!')}
       else if(roll<.8){sfx.snuffle();puff(p,'sniff sniff')}
@@ -683,15 +748,13 @@ function titleScreen(){
   const cont=save.started&&save.day>1;
   show(`<div class="row" style="gap:18px;flex-wrap:nowrap">
       <div id="tPug" style="flex:none">${pugSVG(save.coat,'happy',true)}</div>
-      <div style="min-width:0"><h1>Pug Parlor</h1><p>Run a cozy daycare for very snorty guests. Seat them, feed them, rub their bellies, and keep the cushions tidy.</p></div>
+      <div style="min-width:0"><h1>Sophie's Pug Parlor</h1><p>Sophie runs the coziest pug daycare in town. Seat her snorty guests, feed them, rub their bellies, and keep the cushions tidy.</p></div>
     </div>
     <div class="row" style="margin-top:14px;align-items:flex-end">
-      <div style="display:flex;flex-direction:column;gap:6px"><label class="f" for="pugName">Your pug's name</label>
-        <input class="t" id="pugName" maxlength="14" value="${esc(save.pugName)}" autocomplete="off"></div>
-      <div style="display:flex;flex-direction:column;gap:6px"><span class="f">Coat</span>
+      <div style="display:flex;flex-direction:column;gap:6px"><span class="f">Sophie's coat</span>
         <div class="coats" role="radiogroup" aria-label="Coat color">${Object.entries(COATS).map(([k,c])=>`<button class="coat" role="radio" aria-checked="${k===save.coat}" data-coat="${k}" aria-label="${c.label}" title="${c.label}" style="background:${c.fur}"></button>`).join('')}</div></div>
     </div>
-    <p style="font-size:13px;color:var(--ink-soft)">Your pug visits once a day wearing a crown, and tips triple.</p>
+    <p style="font-size:13px;color:var(--ink-soft)">Sophie watches over the parlor from her throne. Cuddle her to fill her love meter, and she blesses the parlor: every pug calms down and tips double.${save.cuddles?` Sophie has had <b>${save.cuddles}</b> cuddles so far.`:''}</p>
     <div class="row" style="margin-top:8px;gap:8px"><span class="f">Hear the pugs</span>
       <button class="btn alt" style="padding:6px 12px;font-size:14px" data-snd="snort">Snort</button>
       <button class="btn alt" style="padding:6px 12px;font-size:14px" data-snd="snuffle">Sniff</button>
@@ -708,13 +771,12 @@ function titleScreen(){
       <li>Belly rubs need no item: tap the pug 5 times.</li>
       <li>Happy pugs leave fur behind. Tap the cushion to tidy it.</li>
       <li>Serve fast for combos. Patient pugs tip more.</li>
+      <li>Tap Sophie for cuddles. A full love meter makes every pug calm down and tip double for 12 seconds.</li>
       <li>Reach the day's treat goal, then spend treats on upgrades and decor.</li>
     </ul>
     ${save.started?`<div class="row" style="margin-top:8px"><button class="link" id="reset">Start over from day 1</button><span id="resetAsk" hidden>Erase all progress? <button class="link" id="resetYes" style="color:var(--bad)">Yes, erase</button> <button class="link" id="resetNo">Keep it</button></span></div>`:''}`);
-  const nameIn=$('#pugName');
-  nameIn.addEventListener('input',()=>{save.pugName=nameIn.value.trim()||'Biscuit';persist();updatePortrait()});
   card.querySelectorAll('.coat').forEach(b=>b.addEventListener('click',()=>{save.coat=b.dataset.coat;persist();
-    card.querySelectorAll('.coat').forEach(x=>x.setAttribute('aria-checked',x===b));$('#tPug').innerHTML=pugSVG(save.coat,'happy',true);updatePortrait();sfx.snort()}));
+    card.querySelectorAll('.coat').forEach(x=>x.setAttribute('aria-checked',x===b));$('#tPug').innerHTML=pugSVG(save.coat,'happy',true);updatePortrait();sophieMood='';renderSophie();sfx.snort()}));
   $('#howBtn').addEventListener('click',()=>{const h=$('#how');h.hidden=!h.hidden;$('#howBtn').setAttribute('aria-expanded',!h.hidden)});
   card.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()=>{sfx.init();if(!sfx.on){sfx.on=true;$('#muteBtn').style.opacity=1}sfx[b.dataset.snd]()}));
   $('#go').addEventListener('click',startDay);
@@ -736,6 +798,10 @@ function endDay(){
   show(`<h2>${passed?`Day ${day} done!`:`Day ${day}: so close`}</h2>
     <div class="stars">${STAR(stars>=1)}${STAR(stars>=2)}${STAR(stars>=3)}</div>
     <p>${msg}</p>
+    <div class="row" style="flex-wrap:nowrap;gap:12px;background:var(--grape-soft);border-radius:14px;padding:8px 14px">
+      <div style="flex:none">${pugSVG(save.coat,'happy',true).replace('width="120" height="112"','width="64" height="60"')}</div>
+      <p style="margin:0"><b>Sophie says:</b> ${['Snort. Tomorrow we try again. I believe in you.','Hmf. Acceptable. Treats are appreciated.','Snrrk! Very good work. Belly rub now, please.','SNORT SNORT! You are the best pug-sitter in the world.'][stars]}</p>
+    </div>
     <div class="stats"><span>Happy pugs</span><b>${g.happy}</b><span>Grumpy exits</span><b>${g.lost}</b>
       <span>Treats earned</span><b>${g.earned} / ${goal}</b><span>Treats in the jar</span><b>${save.wallet}</b></div>
     ${passed&&NEEDS.toy.unlock===save.day?'<p><b>Tomorrow:</b> squeaky balls.</p>':''}
@@ -792,7 +858,7 @@ function start(data){
   const n=4+save.up.cushion,box=$('#cushions');
   cushionLayout(n).forEach(([x,y],i)=>{const col=CUSHION_COLORS[i];const el=document.createElement('div');el.className='cushion';el.style.left=x+'px';el.style.top=y+'px';
     el.style.setProperty('--c1',col[0]);el.style.setProperty('--c2',col[1]);el.style.setProperty('--c3',col[2]);el.innerHTML='<div class="pad"></div><div class="free">Free</div>';box.appendChild(el)});
-  titleScreen();
+  renderSophie();titleScreen();
   requestAnimationFrame(frame);
 }
 window.claude?.hot?.snapshot?.(()=>({save}));

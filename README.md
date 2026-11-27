@@ -1,6 +1,7 @@
-# Pug Parlor
+# Sophie's Pug Parlor
 
-A cozy click-and-serve time-management game about running a daycare for very snorty pugs.
+A cozy click-and-serve time-management game. Sophie the pug runs the coziest pug daycare in town,
+and you help her look after her very snorty guests.
 
 **Play it:** https://feetball.github.io/pug-parlor/
 
@@ -11,13 +12,26 @@ A cozy click-and-serve time-management game about running a daycare for very sno
 - Belly rubs need no item: tap the pug 5 times.
 - Happy pugs shed on their way out. Tap the cushion to tidy it.
 - Serve quickly for combos. Patient pugs tip more.
+- Tap Sophie on her throne for cuddles. When her love meter fills, she blesses the parlor:
+  every pug calms down and tips double for 12 seconds. Then she takes a royal nap.
 - Reach the day's treat goal, then spend treats on upgrades and decor in the shop.
 
-Name your own pug and pick its coat on the start screen. It visits once a day wearing a crown and tips triple.
-
-Keys `1`–`5` grab items from the counter. Progress is saved in your browser.
+Pick Sophie's coat color on the start screen. Keys `1`–`5` grab items from the counter.
+Progress is saved in your browser.
 
 ## Tech
 
-One self-contained `index.html`: plain HTML, CSS and JavaScript, no build step. Pugs are drawn in SVG,
-and all sounds (including the snorts) are synthesized in the browser with the Web Audio API.
+A self-contained `index.html` (plain HTML, CSS and JavaScript, no build step) plus `pug-sounds.wav`.
+Pugs are drawn in SVG. If the sound file can't load, the game falls back to pug sounds synthesized
+in the browser with the Web Audio API.
+
+## Sound credits
+
+All recordings are public domain (CC0) from [Freesound](https://freesound.org). No attribution is
+required, but thank you to:
+
+- [Pug dog sleep snore](https://freesound.org/people/samueljustice00/sounds/156597/) by samueljustice00 (snores)
+- [BulldogSnort.wav](https://freesound.org/people/GB01/sounds/156442/) by GB01 (snorts)
+- [Pug Dog Grunts, Breaths, Snarls](https://freesound.org/people/EpicWizard/sounds/377001/) by EpicWizard (snorts, grumpy grunts)
+- [Dog sniffing.wav](https://freesound.org/people/jedg/sounds/505821/) by jedg (sniffs)
+- [Dog Huffing](https://freesound.org/people/mhtaylor67/sounds/126037/) by mhtaylor67 (sniffs)
