@@ -24,8 +24,9 @@ Progress is saved in your browser.
 
 ## Tech
 
-A self-contained `index.html` (plain HTML, CSS and JavaScript, no build step) plus `pug-sounds.wav`.
-Pugs are drawn in SVG. If the sound file can't load, the game falls back to pug sounds synthesized
+A self-contained `index.html` (plain HTML, CSS and JavaScript, no build step) plus `pug-sounds.wav` and
+the rendered pug images in `pugs/`. The pugs were rendered in Blender from a scanned 3D pug model,
+re-textured for four coat colors and dressed in bandanas (and, for Sophie, a crown and bow). If the sound file can't load, the game falls back to pug sounds synthesized
 in the browser with the Web Audio API.
 
 ## Sound credits
@@ -43,3 +44,10 @@ Sophie's reverse sneeze comes from
 [Pug reverse sneezing after a bath](https://commons.wikimedia.org/wiki/File:Pug_reverse_sneezing_after_a_bath.ogv)
 by theeternalteambme, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Short clips of its audio
 were cut out, normalized and resampled for the game.
+
+## Model credit
+
+The pugs are rendered from [Perro Pug Sentado 01](https://sketchfab.com/3d-models/da7ff2ec78634c838396ea2846dceb44)
+by sergiopz32.sp, licensed CC BY (via Sketchfab and the Objaverse dataset). The model was re-textured
+(its original scarf replaced with a plain bandana, coat colors changed), given new eyes and accessories,
+and rendered to images.
