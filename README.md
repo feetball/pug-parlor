@@ -3,7 +3,7 @@
 A cozy click-and-serve time-management game. Sophie the pug runs the coziest pug daycare in town,
 and you help her look after her very snorty guests.
 
-**Play it:** https://feetball.github.io/pug-parlor/
+**Get it on itch.io:** https://feetballz.itch.io/sophies-pug-parlor
 
 ## How to play
 
