@@ -19,6 +19,17 @@ and you help her look after her very snorty guests.
   patience faster.
 - Reach the day's treat goal, then spend treats on upgrades and decor in the shop.
 
+Between days, spend treats in the shop:
+
+- **Treats** are one-time helpers you keep in your treat bag (up to 5 each) and tap during a day:
+  calming chews (+40 patience for every pug), doorbell snooze (no arrivals for 15 s), Sophie's
+  favorite biscuit (half her love meter) and golden kibble (next 3 happy pugs pay double).
+- **Upgrades** change how you play: extra cushions, a treat apron, memory-foam stuffing, the
+  snore-wave radio, a turbo pupcake oven, double scoop, belly-rub mitt, robo-vac, cozy welcome mat,
+  tip jar, combo collar, royal throne pillow, neck massager and Sophie's velvet brush.
+- **Decor** adds 5% to tips per item: rug, string lights, plant, Sophie's portrait, neon sign,
+  bone wall clock, pawty balloons and a bubble machine.
+
 Pick Sophie's coat color and a difficulty on the start screen:
 
 | Difficulty | Pugs waiting at the door | Arrivals | Daily goal | Tips |

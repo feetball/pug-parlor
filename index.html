@@ -133,7 +133,12 @@ button{font-family:var(--body);cursor:pointer}
 .slot svg{width:32px;height:32px}
 .slot:empty{cursor:default}
 #paws .sub{font-size:11px;color:var(--ink-soft);margin-top:7px;line-height:1.3}
-#combo{margin-top:10px;font-family:var(--display);font-weight:800;font-size:20px;color:var(--blush);min-height:26px}
+#bag{display:flex;gap:5px}
+.bagbtn{position:relative;width:32px;height:32px;border:0;border-radius:9px;background:var(--grape-soft);padding:3px;display:grid;place-items:center}
+.bagbtn svg{width:24px;height:24px}
+.bagbtn b{position:absolute;right:-4px;bottom:-4px;min-width:15px;height:15px;border-radius:8px;background:var(--grape);color:var(--paper);font-size:10px;line-height:15px;text-align:center}
+.bagbtn:disabled{opacity:.4;cursor:default}
+#combo{margin-top:4px;font-family:var(--display);font-weight:800;font-size:20px;color:var(--blush);min-height:0}
 
 /* decor */
 .decor{position:absolute;pointer-events:none}
@@ -147,6 +152,13 @@ button{font-family:var(--body);cursor:pointer}
 #d-portrait .in{width:100%;height:100%;background:var(--grape-soft);border-radius:3px;display:grid;place-items:center;overflow:hidden}
 #d-sign{left:340px;top:14px;z-index:7;font-family:var(--display);font-weight:800;font-size:22px;color:#FFE3EC;
   text-shadow:0 0 6px #FF7FA8,0 0 14px #FF4F8B;letter-spacing:2px;transform:rotate(-3deg)}
+#d-clock{left:520px;top:58px;width:40px;height:40px;z-index:2}
+#d-balloons{left:740px;top:54px;width:40px;height:84px;z-index:2}
+#d-bubbles{left:190px;top:110px;width:580px;height:350px;z-index:1;overflow:hidden}
+#d-bubbles span{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(190,230,255,.18) 60%,rgba(255,200,240,.12));animation:bubble linear infinite}
+@keyframes bubble{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(30px,-380px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#d-bubbles span{animation:none;opacity:.6}}
 #d-sign{left:auto;right:225px;top:64px;color:#FF5C93;text-shadow:0 0 6px rgba(255,92,147,.6);z-index:1}
 
 /* counter */
@@ -280,6 +292,13 @@ input.t:focus{border-color:var(--grape);outline:none}
       <path d="M45 95 C38 66 40 30 50 10 C60 34 56 66 45 95Z" fill="#6CC07E"/>
       <path d="M22 95 h46 l-6 50 h-34z" fill="#E98E6B"/><rect x="18" y="90" width="54" height="12" rx="4" fill="#D97A58"/>
     </svg>
+    <svg class="decor" id="d-clock" viewBox="0 0 44 44" hidden><circle cx="22" cy="22" r="19" fill="#FFF9F0" stroke="#A56E43" stroke-width="4"/>
+      <path d="M22 22 L22 10 M22 22 L30 26" stroke="#3A2740" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.2" fill="#D4544E"/>
+      <path d="M8 4 a3 3 0 1 1 3 3 h22 a3 3 0 1 1 3 -3" fill="none" stroke="#E8B88B" stroke-width="3"/></svg>
+    <svg class="decor" id="d-balloons" viewBox="0 0 46 96" hidden><path d="M14 30 Q18 60 22 92 M30 26 Q27 60 22 92 M24 36 Q22 64 22 92" stroke="#6E5A74" stroke-width="1" fill="none"/>
+      <ellipse cx="13" cy="16" rx="11" ry="14" fill="#F27D97"/><ellipse cx="32" cy="13" rx="11" ry="13" fill="#8FD0E3"/><ellipse cx="23" cy="26" rx="10" ry="12.5" fill="#F4C542"/>
+      <ellipse cx="9" cy="11" rx="3" ry="4" fill="#fff" opacity=".45"/><ellipse cx="28" cy="8" rx="3" ry="4" fill="#fff" opacity=".45"/><ellipse cx="19" cy="21" rx="2.6" ry="3.6" fill="#fff" opacity=".45"/></svg>
+    <div class="decor" id="d-bubbles" hidden></div>
     <div class="decor" id="d-portrait" hidden><div class="in" id="portraitIn"></div></div>
 
     <div id="door"><div class="sign">CHECK-IN</div><div class="mat"></div></div>
@@ -288,7 +307,8 @@ input.t:focus{border-color:var(--grape);outline:none}
     <div id="paws">
       <h3>In your paws</h3>
       <div id="hands"></div>
-      <div class="sub">Tap an item here to put it back.</div>
+      <h3 style="margin-top:10px">Treat bag</h3>
+      <div id="bag"></div>
       <div id="combo"></div>
     </div>
 
@@ -309,7 +329,7 @@ input.t:focus{border-color:var(--grape);outline:none}
 
 <script>
 (function(){
-const W=960,H=600,DAY_LEN=90,RUBS=5;
+const W=960,H=600,DAY_LEN=90;
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -382,12 +402,47 @@ const STATIONS=['kibble','water','toy','wipe','cake'];
 const NAMES=['Waffles','Noodle','Peaches','Gizmo','Mochi','Otis','Lulu','Bean','Frank','Pickles','Doug','Rosie','Tater','Muffin','Ziggy','Louise','Pretzel','Boots','Hank','Olive','Meatball','Duchess','Gus','Pancake'];
 const CUSHION_COLORS=[['#DCCBE8','#B79BCF','#86689F'],['#F2D6B4','#D9AE7E','#A97D52'],['#CFE0E8','#97BACB','#66899B'],['#F0CFD4','#D69EA8','#A66E7A'],['#D7E5C9','#A9C58E','#77955F'],['#EEE3BE','#D3BF7E','#A28E4F']];
 
+const ITEMS=[
+  {id:'chew',name:'Calming chew',desc:'Every pug in the parlor gets +40 patience.',cost:35,
+   icon:`<svg viewBox="0 0 40 40"><g transform="rotate(-30 20 20)"><rect x="9" y="17" width="22" height="6" rx="3" fill="#E9C28E"/><circle cx="9" cy="16.5" r="4" fill="#E9C28E"/><circle cx="9" cy="23.5" r="4" fill="#E9C28E"/><circle cx="31" cy="16.5" r="4" fill="#E9C28E"/><circle cx="31" cy="23.5" r="4" fill="#E9C28E"/><path d="M12 19 h16" stroke="#fff" stroke-width="1.4" opacity=".6"/></g></svg>`},
+  {id:'snooze',name:'Doorbell snooze',desc:'No new pugs arrive for 15 seconds.',cost:30,
+   icon:`<svg viewBox="0 0 40 40"><path d="M20 6 C12 6 10 13 10 20 L7 27 H33 L30 20 C30 13 28 6 20 6Z" fill="url(#pg-gold)"/><circle cx="20" cy="30" r="3.4" fill="#A8720E"/><text x="27" y="12" font-size="10" font-weight="800" fill="#7A4A9E" font-family="sans-serif">z</text><text x="31" y="7" font-size="7" font-weight="800" fill="#7A4A9E" font-family="sans-serif">z</text></svg>`},
+  {id:'biscuit',name:"Sophie's favorite biscuit",desc:"Fills half of Sophie's love meter.",cost:45,
+   icon:`<svg viewBox="0 0 40 40"><path d="M20 34 C6 25 4 16 8.5 11 c4.5 -5 10 -3 11.5 2 c1.5 -5 7 -7 11.5 -2 c4.5 5 2.5 14 -11.5 23z" fill="#D9A15F"/><circle cx="14" cy="17" r="1.4" fill="#8A5A30"/><circle cx="25" cy="15" r="1.4" fill="#8A5A30"/><circle cx="20" cy="24" r="1.4" fill="#8A5A30"/><circle cx="27" cy="22" r="1.2" fill="#8A5A30"/></svg>`},
+  {id:'golden',name:'Golden kibble',desc:'The next 3 happy pugs pay double.',cost:50,
+   icon:`<svg viewBox="0 0 40 40"><circle cx="14" cy="22" r="6" fill="url(#pg-gold)"/><circle cx="25" cy="18" r="6.5" fill="url(#pg-gold)"/><circle cx="22" cy="28" r="5.5" fill="url(#pg-gold)"/><path d="M30 6 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fff"/></svg>`}
+];
+const ITEM_MAX=5;
+function renderBag(){
+  const box=$('#bag');if(!box)return;
+  box.innerHTML=ITEMS.map(it=>{const n=save.items[it.id]||0;
+    return `<button class="bagbtn" data-item="${it.id}" ${n&&g&&g.running?'':'disabled'} title="${esc(it.name)}: ${esc(it.desc)}" aria-label="Use ${esc(it.name)} (${n} left)">${it.icon}<b>${n}</b></button>`}).join('');
+  box.querySelectorAll('[data-item]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();useItem(b.dataset.item)}));
+}
+function useItem(id){
+  if(!g||!g.running||paused||!(save.items[id]>0))return;
+  if(id==='biscuit'&&(g.bless>0||g.nap>0||g.rs)){toast(g.rs?'Sophie is busy honking. Rub her throat first!':'Sophie is not hungry right now.',1600);sfx.nope();return}
+  save.items[id]--;persist();sfx.coin();
+  if(id==='chew'){for(const p of g.pugs)if(p.state!=='leaving'){p.patience=Math.min(100,p.patience+40);floatAt(p.x+50,p.y+6,'✦','var(--gold-deep)')}toast('Calming chews for everyone. Ahh.',1800)}
+  else if(id==='snooze'){g.snooze=15;toast('Doorbell snoozed: no new pugs for 15 seconds.',2200)}
+  else if(id==='biscuit'){g.love=Math.min(100,g.love+50);for(let h=0;h<3;h++)setTimeout(()=>floatAt(812+Math.random()*64,286,'♥','var(--blush)'),h*90);sfx.snort();if(g.love>=100)bless();renderSophie();toast('Sophie loves her biscuit!',1600)}
+  else if(id==='golden'){g.golden+=3;toast('Golden kibble: the next 3 happy pugs pay double!',2200)}
+  renderBag();
+}
 const UPGRADES=[
   {id:'cushion',name:'Extra cushion',desc:'Seat one more pug at a time.',costs:[120,260]},
   {id:'hands',name:'Treat apron',desc:'Carry 3 things at once instead of 2.',costs:[150]},
   {id:'comfy',name:'Memory-foam stuffing',desc:'Pugs stay patient 15% longer.',costs:[100,220]},
   {id:'radio',name:'Snore-wave radio',desc:'Calming tunes. +25% tips from every pug.',costs:[140,300]},
-  {id:'oven',name:'Turbo pupcake oven',desc:'Bakes faster and holds two trays.',costs:[180],minDay:4},
+  {id:'oven',name:'Turbo pupcake oven',desc:'Bakes faster and adds a tray each level.',costs:[180,300],minDay:4},
+  {id:'scoop',name:'Double scoop',desc:'Kibble and water give you two at once when your paws have room.',costs:[150]},
+  {id:'rubglove',name:'Belly-rub mitt',desc:'Belly rubs take 3 taps instead of 5.',costs:[130]},
+  {id:'roomba',name:'Robo-vac',desc:'Tidies furry cushions by itself. Level 2 is much quicker.',costs:[160,280]},
+  {id:'welcome',name:'Cozy welcome mat',desc:'Pugs waiting at the door stay patient 40% longer.',costs:[110]},
+  {id:'tipjar',name:'Tip jar',desc:'Every happy pug leaves 5 extra treats per level.',costs:[90,200]},
+  {id:'combo',name:'Combo collar',desc:'Combos last 6 seconds between serves instead of 4.',costs:[140]},
+  {id:'throne',name:'Royal throne pillow',desc:"Sophie's blessing lasts 18 seconds instead of 12.",costs:[170]},
+  {id:'massager',name:'Neck massager',desc:'Calming a reverse sneeze takes 5 rubs instead of 8.',costs:[120]},
   {id:'love',name:"Sophie's velvet brush",desc:"Cuddles fill Sophie's love meter almost twice as fast.",costs:[160]}
 ];
 const DECOR=[
@@ -395,14 +450,17 @@ const DECOR=[
   {id:'lights',name:'String lights',cost:80},
   {id:'plant',name:'Leafy plant',cost:90},
   {id:'portrait',name:'Portrait of {name}',cost:120},
-  {id:'sign',name:'Neon "snort snort" sign',cost:150}
+  {id:'sign',name:'Neon "snort snort" sign',cost:150},
+  {id:'clock',name:'Bone wall clock',cost:70},
+  {id:'balloons',name:'Pawty balloons',cost:95},
+  {id:'bubbles',name:'Bubble machine',cost:130}
 ];
 
 /* ---------- save ---------- */
 const KEY='pugParlor.v1';
-function defaultSave(){return {day:1,wallet:0,up:{cushion:0,hands:0,comfy:0,oven:0,radio:0,love:0},decor:{},pugName:'Sophie',coat:'fawn',started:false,cuddles:0,difficulty:'normal'}}
+function defaultSave(){return {day:1,wallet:0,up:{cushion:0,hands:0,comfy:0,oven:0,radio:0,love:0,scoop:0,rubglove:0,roomba:0,welcome:0,tipjar:0,combo:0,throne:0,massager:0},items:{chew:0,snooze:0,biscuit:0,golden:0},decor:{},pugName:'Sophie',coat:'fawn',started:false,cuddles:0,difficulty:'normal'}}
 function loadSave(){
-  try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.day){const d=defaultSave(); return Object.assign(d,s,{up:Object.assign(d.up,s.up||{}),decor:s.decor||{}});}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.day){const d=defaultSave(); return Object.assign(d,s,{up:Object.assign(d.up,s.up||{}),items:Object.assign(d.items,s.items||{}),decor:s.decor||{}});}}catch(e){}
   return defaultSave();
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
@@ -534,7 +592,11 @@ window.addEventListener('resize',fit);
 /* ---------- game state ---------- */
 let g=null, paused=false;
 const handsMax=()=>2+save.up.hands;
-const ovenTrays=()=>save.up.oven?2:1;
+const ovenTrays=()=>1+save.up.oven;
+const rubsN=()=>save.up.rubglove?3:5;
+const rsRubs=()=>save.up.massager?5:8;
+const comboWin=()=>save.up.combo?6:4;
+const blessLen=()=>save.up.throne?18:12;
 const bakeTime=()=>save.up.oven?2.5:4;
 const unlocked=id=>NEEDS[id].unlock<=save.day;
 const goalFor=d=>Math.round((60+d*45)*dif().goal/5)*5;
@@ -566,7 +628,7 @@ function newDay(){
   clearStage();
   const n=4+save.up.cushion, pos=cushionLayout(n);
   g={t:0,closed:false,running:true,earned:0,happy:0,lost:0,pugs:[],queue:[],cush:[],hands:[],combo:0,lastServe:-99,
-     spawnIn:1.2,ambient:2.5,vipAt:999,vipDone:true,love:0,bless:0,nap:0,lastCuddle:-9,rs:null,
+     spawnIn:1.2,ambient:2.5,vipAt:999,vipDone:true,snooze:0,golden:0,love:0,bless:0,nap:0,lastCuddle:-9,rs:null,
      rsQueue:save.day===1?[30+Math.random()*20]:[16+Math.random()*24,52+Math.random()*24].slice(0,save.day>=3?2:1),ended:false,nextId:1,
      oven:Array.from({length:ovenTrays()},()=>({state:'idle',t:0})),hint:{seat:false,serve:false,tidy:false,rub:false}};
   const box=$('#cushions');box.innerHTML='';
@@ -580,7 +642,7 @@ function newDay(){
     box.appendChild(el);
     g.cush.push({x,y,pug:null,furry:false,el});
   });
-  renderCounter();renderHands();renderHud();
+  renderCounter();renderHands();renderHud();renderBag();
   $('#combo').textContent='';stage.classList.remove('blessed');$('#throat').hidden=true;sfx.rsStop();sophieMood='';renderSophie();
   if(save.day===1) toast('A pug is coming in! Tap it at the door to seat it.',3500);
   else if(save.day===2) toast('New today: squeaky balls!',3000);
@@ -620,7 +682,7 @@ function setMood(p,m){if(p.mood===m)return;p.mood=m;p.el.querySelector('.art').i
 function showBubble(p){
   const b=p.el.querySelector('.bubble');b.hidden=false;
   let html=ICON[p.need];
-  if(p.need==='rub'){html+='<div class="dots">'+Array.from({length:RUBS},(_,i)=>`<b class="${i<p.rubs?'on':''}"></b>`).join('')+'</div>'}
+  if(p.need==='rub'){html+='<div class="dots">'+Array.from({length:rubsN()},(_,i)=>`<b class="${i<p.rubs?'on':''}"></b>`).join('')+'</div>'}
   if(p.needs.length) html+=`<span class="more">+${p.needs.length}</span>`;
   b.innerHTML=html;
 }
@@ -634,7 +696,7 @@ function seat(p,ci){
 }
 function nextNeed(p){
   if(p.needs.length){p.need=p.needs.shift();p.rubs=0;p.state='need';showBubble(p);
-    if(p.need==='rub'&&!g.hint.rub){g.hint.rub=true;toast('Belly rub! Tap the pug 5 times.',2600)}}
+    if(p.need==='rub'&&!g.hint.rub){g.hint.rub=true;toast(`Belly rub! Tap the pug ${rubsN()} times.`,2600)}}
   else finish(p);
 }
 function onPug(p){
@@ -647,7 +709,7 @@ function onPug(p){
   if(p.state!=='need')return;
   if(p.need==='rub'){
     p.rubs++;p.el.classList.remove('wiggle');void p.el.offsetWidth;p.el.classList.add('wiggle');
-    sfx.snuffle(2);showBubble(p);if(p.rubs>=RUBS)serve(p);return;
+    sfx.snuffle(2);showBubble(p);if(p.rubs>=rubsN())serve(p);return;
   }
   const i=g.hands.indexOf(p.need);
   if(i>=0){g.hands.splice(i,1);renderHands();serve(p)}
@@ -655,7 +717,7 @@ function onPug(p){
     toast(`${p.name} wants ${p.need==='cake'?'a pupcake':NEEDS[p.need].name.toLowerCase()}.`,1600)}
 }
 function serve(p){
-  g.combo=(g.t-g.lastServe<4)?Math.min(g.combo+1,5):1;g.lastServe=g.t;
+  g.combo=(g.t-g.lastServe<comboWin())?Math.min(g.combo+1,5):1;g.lastServe=g.t;
   p.patience=Math.min(100,p.patience+30);p.state='happy';p.timer=1;hideBubble(p);setMood(p,'happy');
   floatAt(p.x+40,p.y+10,'♥','var(--blush)');sfx.snort();
   $('#combo').textContent=g.combo>1?`Combo ×${g.combo}!`:'';
@@ -663,13 +725,16 @@ function serve(p){
 function finish(p){
   const comboM=1+.2*(g.combo-1);
   let pay=Math.round((p.total*8+Math.round(p.patience/10))*comboM*tipMult()*(p.vip?3:1)*(g.bless>0?2:1)*dif().tips);
-  g.earned+=pay;save.wallet+=pay;g.happy++;
-  floatAt(p.x+20,p.y-6,`+${pay}`,'var(--gold-deep)');sfx.coin();
+  g.earned+=pay;save.wallet+=pay;g.happy++;const pay0=pay;
+  sfx.coin();
+  if(save.up.tipjar)pay+=save.up.tipjar*5;
+  if(g.golden>0){g.golden--;pay*=2;renderBag();setTimeout(()=>floatAt(p.x+30,p.y-26,'golden!','var(--gold-deep)'),150)}
+  g.earned+=pay-pay0;save.wallet+=pay-pay0;floatAt(p.x+20,p.y-6,`+${pay}`,'var(--gold-deep)');
   leave(p,true);renderHud();
   if(!g.bless&&!g.nap){g.love=Math.min(100,g.love+6);if(g.love>=100)bless()}
 }
 function leave(p,happy){
-  if(p.cushion>=0){const c=g.cush[p.cushion];c.pug=null;c.furry=true;c.el.classList.remove('occupied');c.el.classList.add('furry');p.cushion=-1;
+  if(p.cushion>=0){const c=g.cush[p.cushion];c.pug=null;c.furry=true;c.furT=0;c.el.classList.remove('occupied');c.el.classList.add('furry');p.cushion=-1;
     if(save.day===1&&!g.hint.tidy){g.hint.tidy=true;setTimeout(()=>toast('Pugs shed! Tap the cushion to tidy it before the next guest.',3200),500)}}
   const qi=g.queue.indexOf(p);if(qi>=0){g.queue.splice(qi,1);reflowQueue()}
   p.state='leaving';hideBubble(p);p.el.classList.add('leaving');
@@ -684,10 +749,10 @@ function renderSophie(){
   const mood=rs?'sneeze':(nap||bl||performance.now()<sophieHappyT)?'happy':'ok';
   el.classList.toggle('sneezing',!!rs);
   if(rs){if(mood!==sophieMood){sophieMood=mood;$('#sophieArt').innerHTML=pugSVG(save.coat,mood,true)}
-    $('#loveBar').style.width=(rs.rubs/RS_RUBS*100)+'%';$('#sophieSay').textContent=`Honk! Rub her throat ${rs.rubs}/${RS_RUBS}`;return}
+    $('#loveBar').style.width=(rs.rubs/rsRubs()*100)+'%';$('#sophieSay').textContent=`Honk! Rub her throat ${rs.rubs}/${rsRubs()}`;return}
   if(mood!==sophieMood){sophieMood=mood;$('#sophieArt').innerHTML=pugSVG(save.coat,mood,true)}
   el.classList.toggle('blessing',!!bl);el.classList.toggle('napping',!!nap);
-  $('#loveBar').style.width=(bl?g.bless/12*100:(g?g.love:0))+'%';
+  $('#loveBar').style.width=(bl?g.bless/blessLen()*100:(g?g.love:0))+'%';
   $('#sophieSay').textContent=bl?`Blessing: ${Math.ceil(g.bless)}s`:nap?'Zzz… royal nap':(g&&g.love>=70)?'Almost there!':'Tap for cuddles';
 }
 function onSophie(){
@@ -701,7 +766,7 @@ function onSophie(){
   if(!g.bless){g.love=Math.min(100,g.love+(save.up.love?14:8));if(g.love>=100)bless()}
   renderSophie();
 }
-const RS_RUBS=8;
+
 function startRS(){
   g.rs={t:0,rubs:0,acc:0};$('#throat').hidden=false;sophieMood='';renderSophie();sfx.rsStart();
   toast('Uh oh, Sophie is reverse sneezing! Rub her throat to calm her down.',3400);
@@ -720,9 +785,9 @@ function endRS(helped){
 }
 function rubThroat(n){
   if(!g||!g.rs||paused)return;
-  g.rs.rubs=Math.min(RS_RUBS,g.rs.rubs+n);
+  g.rs.rubs=Math.min(rsRubs(),g.rs.rubs+n);
   const el=$('#sophie');el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle');
-  if(g.rs.rubs>=RS_RUBS)endRS(true);else renderSophie();
+  if(g.rs.rubs>=rsRubs())endRS(true);else renderSophie();
 }
 (function(){
   const th=$('#throat');let down=false,lx=0,ly=0;
@@ -733,7 +798,7 @@ function rubThroat(n){
   th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();rubThroat(1)}});
 })();
 function bless(){
-  g.love=0;g.bless=12;sfx.snort();setTimeout(()=>sfx.coin(),300);
+  g.love=0;g.bless=blessLen();sfx.snort();setTimeout(()=>sfx.coin(),300);
   for(const p of g.pugs)if(p.state!=='leaving'){p.patience=Math.min(100,p.patience+40);floatAt(p.x+50,p.y+6,'✦','var(--gold-deep)')}
   stage.classList.add('blessed');toast('Sophie approves! Every pug calms down and tips double.',2800);persist();renderSophie();
 }
@@ -777,6 +842,7 @@ function onStation(id){
   }
   if(g.hands.length>=handsMax()){fullHands();return}
   addHand(id);
+  if(save.up.scoop&&(id==='kibble'||id==='water')&&g.hands.length<handsMax())addHand(id);
 }
 function fullHands(){sfx.nope();toast('Your paws are full. Tap an item on the right to put it back.',2200)}
 function addHand(id){g.hands.push(id);renderHands();sfx.grab()}
@@ -814,14 +880,14 @@ function update(dt){
   if(!g.closed){
     if(g.t>=DAY_LEN){g.closed=true;toast('Closing time! Finish up with the pugs on cushions.',3000);g.queue.slice().forEach(p=>leave(p,null))}
     else{
-      g.spawnIn-=dt;
+      if(g.snooze>0)g.snooze-=dt;else g.spawnIn-=dt;
       if(!g.vipDone&&g.t>=g.vipAt&&g.queue.length<maxQ()){g.vipDone=true;spawnPug(true)}
       else if(g.spawnIn<=0){if(g.queue.length<maxQ())spawnPug(false);g.spawnIn=spawnGap()}
     }
   }
   const rate=drainRate()*(g.bless>0?.5:1)*(g.rs?1.4:1);
   for(const p of g.pugs.slice()){
-    if(p.state==='queue'){p.patience-=rate*.5*dt;if(p.patience<=0){leave(p,false);continue}}
+    if(p.state==='queue'){p.patience-=rate*.5*(save.up.welcome?.6:1)*dt;if(p.patience<=0){leave(p,false);continue}}
     else if(p.state==='settling'||p.state==='happy'){p.timer-=dt;if(p.timer<=0)nextNeed(p)}
     else if(p.state==='need'){p.patience-=rate*dt*(p.vip?.75:1);if(p.patience<=0){leave(p,false);continue}}
     if(p.state==='leaving')continue;
@@ -845,9 +911,10 @@ function update(dt){
       else if(roll<.5){sfx.snort();puff(p,'snort!')}
       else if(roll<.8){sfx.snuffle();puff(p,'sniff sniff')}
       else{sfx.snore();puff(p,'zzz-snrk')}}}
+  if(save.up.roomba)for(const c of g.cush){if(c.furry){c.furT=(c.furT||0)+dt;if(c.furT>=(save.up.roomba>1?1.5:4)){c.furry=false;c.el.classList.remove('furry');g.earned+=1;save.wallet+=1;floatAt(c.x+40,c.y+70,'vroom!','var(--ink-soft)');renderHud()}}}
   for(const o of g.oven){if(o.state==='baking'){o.t-=dt;if(o.t<=0){o.state='ready';sfx.boop(990)}}}
   renderOven();
-  if(g.t-g.lastServe>4&&g.combo>1){g.combo=0;$('#combo').textContent=''}
+  if(g.t-g.lastServe>comboWin()&&g.combo>1){g.combo=0;$('#combo').textContent=''}
   renderHud();
   if(g.closed&&!g.pugs.some(p=>p.state!=='leaving'))endDay();
 }
@@ -887,13 +954,14 @@ function titleScreen(){
     </div>
     <ul class="how" id="how" hidden>
       <li>Tap a pug waiting at the door to seat it on a clean cushion.</li>
+      <li>Grabbed the wrong thing? Tap it in your paws to put it back.</li>
       <li>Its bubble shows what it wants. Grab that from the counter, then tap the pug.</li>
       <li>Belly rubs need no item: tap the pug 5 times.</li>
       <li>Happy pugs leave fur behind. Tap the cushion to tidy it.</li>
       <li>Serve fast for combos. Patient pugs tip more.</li>
       <li>Pugs sometimes get a reverse sneeze: loud, honking breaths in. When Sophie does, rub the glowing spot on her throat until she calms down.</li>
       <li>Tap Sophie for cuddles. A full love meter makes every pug calm down and tip double for 12 seconds.</li>
-      <li>Reach the day's treat goal, then spend treats on upgrades and decor.</li>
+      <li>Reach the day's treat goal, then spend treats in the shop on upgrades, decor, and one-time helpers for your treat bag.</li>
     </ul>
     ${save.started?`<div class="row" style="margin-top:8px"><button class="link" id="reset">Start over from day 1</button><span id="resetAsk" hidden>Erase all progress? <button class="link" id="resetYes" style="color:var(--bad)">Yes, erase</button> <button class="link" id="resetNo">Keep it</button></span></div>`:''}`);
   card.querySelectorAll('.coat').forEach(b=>b.addEventListener('click',()=>{save.coat=b.dataset.coat;persist();
@@ -910,7 +978,7 @@ function titleScreen(){
 function startDay(){save.started=true;persist();hide();paused=false;$('#pauseBtn').textContent='II';newDay();sfx.snort();
   setTimeout(()=>{if(sfx.on&&(!sfx.ctx||sfx.ctx.state!=='running'))toast('Tap anywhere to turn on the pug sounds.',3000)},900)}
 function endDay(){
-  g.running=false;sfx.rsStop();$('#throat').hidden=true;g.rs=null;
+  g.running=false;setTimeout(renderBag,0);sfx.rsStop();$('#throat').hidden=true;g.rs=null;
   const goal=goalFor(save.day),passed=g.earned>=goal;
   const stars=g.earned>=goal*1.8?3:g.earned>=goal*1.35?2:passed?1:0;
   const day=save.day;
@@ -942,21 +1010,28 @@ function shopScreen(){
   const decHtml=DECOR.map(d=>{const own=save.decor[d.id];
     return `<div class="item"><span class="lv">${own?'In the parlor':'Decor · +5% tips'}</span><span class="n">${esc(d.name.replace('{name}',save.pugName))}</span>
       <button class="btn" data-dec="${d.id}" ${own||save.wallet<d.cost?'disabled':''}>${own?'Owned':`${BONE} ${d.cost}`}</button></div>`}).join('');
+  const itemHtml=ITEMS.map(it=>{const n=save.items[it.id]||0,full=n>=ITEM_MAX;
+    return `<div class="item"><span class="lv">${n?`You have ${n}${full?' (full)':''}`:'Use during a day'}</span><span class="n">${esc(it.name)}</span><span class="d">${it.desc}</span>
+      <button class="btn" data-item-buy="${it.id}" ${full||save.wallet<it.cost?'disabled':''}>${full?'Bag full':`${BONE} ${it.cost}`}</button></div>`}).join('');
   show(`<div class="row" style="justify-content:space-between"><h2>Parlor shop</h2><span class="chip" style="background:var(--grape);color:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800">${BONE} ${save.wallet}</span></div>
+    <div class="sec">Treats</div><p style="margin:2px 0 0;font-size:13px;color:var(--ink-soft)">One-time helpers. Tap them in your treat bag during a day.</p><div class="shop">${itemHtml}</div>
     <div class="sec">Upgrades</div><div class="shop">${upHtml}</div>
     <div class="sec">Decor</div><div class="shop">${decHtml}</div>
     <div class="row"><button class="btn" id="next">Start day ${save.day}</button><button class="btn alt" id="back">Back to the door</button></div>`);
   card.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click',()=>{const u=UPGRADES.find(x=>x.id===b.dataset.up),c=u.costs[save.up[u.id]];
     if(save.wallet>=c){save.wallet-=c;save.up[u.id]++;persist();sfx.coin();renderHud();shopScreen()}}));
+  card.querySelectorAll('[data-item-buy]').forEach(b=>b.addEventListener('click',()=>{const it=ITEMS.find(x=>x.id===b.dataset.itemBuy);
+    if(save.wallet>=it.cost&&(save.items[it.id]||0)<ITEM_MAX){save.wallet-=it.cost;save.items[it.id]=(save.items[it.id]||0)+1;persist();sfx.coin();renderHud();shopScreen()}}));
   card.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>{const d=DECOR.find(x=>x.id===b.dataset.dec);
     if(save.wallet>=d.cost){save.wallet-=d.cost;save.decor[d.id]=1;persist();sfx.coin();applyDecor();renderHud();shopScreen()}}));
   $('#next').addEventListener('click',startDay);$('#back').addEventListener('click',titleScreen);
 }
 function updatePortrait(){$('#portraitIn').innerHTML=pugSVG(save.coat,'happy',true).replace('width="120" height="112"','width="46" height="43"');$('#hudPug').innerHTML=pugSVG(save.coat,'ok',true).replace('width="120" height="112"','width="34" height="32"')}
 function applyDecor(){
-  ['rug','lights','plant','portrait','sign'].forEach(id=>$('#d-'+id).hidden=!save.decor[id]);
+  ['rug','lights','plant','portrait','sign','clock','balloons','bubbles'].forEach(id=>$('#d-'+id).toggleAttribute('hidden',!save.decor[id]));
   if(!$('#d-lights').innerHTML){let s='<path d="M0 6 Q150 34 300 6 T600 6" stroke="#6E5A74" stroke-width="2" fill="none"/>';const cols=['#F4C542','#F27D97','#8FD0E3','#A6D44E','#C9A9E3'];
     for(let i=0;i<=20;i++){const x=i*30,y=6+Math.sin((x%300)/300*Math.PI)*20*0.7+4;s+=`<circle cx="${x}" cy="${y}" r="5" fill="${cols[i%5]}"/>`}$('#d-lights').innerHTML=s}
+  const bb=$('#d-bubbles');if(!bb.children.length){let h='';for(let i=0;i<14;i++){const sz=8+Math.random()*16;h+=`<span style="left:${Math.random()*560}px;width:${sz}px;height:${sz}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*10}s"></span>`}bb.innerHTML=h}
   updatePortrait();
 }
 function togglePause(){
