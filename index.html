@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Sophie's Pug Parlor: a cozy click-and-serve game. Seat snorty pug guests, feed them, rub their bellies, and keep Sophie happy.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7A4A9E">
+<link rel="icon" href="icons/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <title>Sophie's Pug Parlor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@600;800&display=swap">
 <style>
+@font-face{font-family:'Grandstander';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/grandstander.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format('woff2')}
 /* Layout: one fixed 960x600 parlor stage scaled to fit. Door queue on the left, cushions in the middle,
    paws panel on the right, treat counter along the bottom. Single candy-shop look on a plum frame, by choice. */
 :root{
@@ -55,10 +59,10 @@ button{font-family:var(--body);cursor:pointer}
 /* top bar */
 #hud{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;
   background:var(--grape);color:var(--paper);z-index:6}
-#hud .logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+#hud .logo{font-family:var(--display);font-weight:800;font-size:22px;white-space:nowrap;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
 #hud .chip{background:var(--grape-deep);border-radius:12px;padding:5px 11px;font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #hud .meter{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
-#hud .meter .lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.9}
+#hud .meter .lbl{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.9}
 #hud .bar{height:10px;background:var(--grape-deep);border-radius:6px;overflow:hidden}
 #hud .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px}
 #clockBar i{background:#FFD6E2!important}
@@ -277,7 +281,7 @@ input.t:focus{border-color:var(--grape);outline:none}
       <div class="logo"><span id="hudPug"></span>Sophie's Pug Parlor</div>
       <div class="chip" id="dayChip">Day 1</div>
       <div class="meter"><div class="lbl"><span>Parlor hours</span><span id="clockTxt">9:00 am</span></div><div class="bar" id="clockBar"><i></i></div></div>
-      <div class="meter"><div class="lbl"><span>Today's treats</span><span id="goalTxt">0 / 105</span></div><div class="bar" id="goalBar"><i></i></div></div>
+      <div class="meter"><div class="lbl"><span>Treats today</span><span id="goalTxt">0 / 105</span></div><div class="bar" id="goalBar"><i></i></div></div>
       <div class="chip" id="walletChip" title="Treats in the jar"></div>
       <button class="icon-btn" id="pauseBtn" aria-label="Pause">II</button>
       <button class="icon-btn" id="muteBtn" aria-label="Sound on or off">♪</button>
@@ -552,7 +556,7 @@ const sfx={ctx:null,on:true,
     const g=this.ctx.createGain();g.gain.value=vol;s.connect(g).connect(this.master);s.start(when||0)},
   /* real recordings (CC0, Freesound) packed in pug-sounds.wav; the synthesized voices above stay as a fallback */
   loadReal(){if(this.realLoading)return;this.realLoading=true;
-    fetch('pug-sounds.wav').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>this.ctx.decodeAudioData(a,ok,no))).then(ab=>{
+    (window.PUG_SOUNDS_B64?Promise.resolve(Uint8Array.from(atob(window.PUG_SOUNDS_B64),c=>c.charCodeAt(0)).buffer):fetch('pug-sounds.wav').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()})).then(a=>new Promise((ok,no)=>this.ctx.decodeAudioData(a,ok,no))).then(ab=>{
       const sr=ab.sampleRate,src=ab.getChannelData(0);
       const cut=([t,d])=>{const a=Math.floor(t*sr),n=Math.floor(d*sr),b=this.ctx.createBuffer(1,n,sr);b.getChannelData(0).set(src.subarray(a,a+n));return b};
       for(const k of ['snort','snore','grunt'])this.bank[k]=SPRITE[k].map(cut);

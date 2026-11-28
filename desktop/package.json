@@ -1,0 +1,26 @@
+{
+  "name": "sophies-pug-parlor",
+  "productName": "Sophie's Pug Parlor",
+  "version": "1.0.0",
+  "description": "A cozy click-and-serve game about Sophie the pug's daycare.",
+  "main": "main.js",
+  "author": "feetball",
+  "license": "UNLICENSED",
+  "scripts": {
+    "app": "rm -rf app && cp -r ../dist/desktop-app app",
+    "build:win": "npm run app && electron-builder --win dir --x64",
+    "build:winzip": "npm run app && electron-builder --win zip --x64"
+  },
+  "build": {
+    "appId": "io.github.feetball.pugparlor",
+    "productName": "Sophie's Pug Parlor",
+    "files": ["main.js", "app/**/*"],
+    "directories": { "output": "../dist/desktop" },
+    "win": { "icon": "app/icons/icon-512.png", "signAndEditExecutable": false },
+    "asar": true
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  }
+}

@@ -1,0 +1,18 @@
+Sophie's Pug Parlor - credits
+
+Game design, code and art direction: made for Sophie the pug.
+
+3D pug model
+  "Perro Pug Sentado 01" by sergiopz32.sp, licensed CC BY (Creative Commons Attribution),
+  via Sketchfab and the Objaverse dataset. Re-textured (scarf replaced with a bandana, coat
+  colors changed), given new eyes and accessories, and rendered to images in Blender.
+
+Sounds
+  Reverse sneeze: "Pug reverse sneezing after a bath" by theeternalteambme, CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons. Clips cut and resampled.
+  Other pug sounds are public-domain (CC0) recordings from Freesound by samueljustice00, GB01,
+  EpicWizard, jedg and mhtaylor67.
+
+Fonts
+  Grandstander (c) The Grandstander Project Authors and Nunito (c) The Nunito Project Authors,
+  both under the SIL Open Font License 1.1 (see fonts/OFL-*.txt).

@@ -71,3 +71,17 @@ The pugs are rendered from [Perro Pug Sentado 01](https://sketchfab.com/3d-model
 by sergiopz32.sp, licensed CC BY (via Sketchfab and the Objaverse dataset). The model was re-textured
 (its original scarf replaced with a plain bandana, coat colors changed), given new eyes and accessories,
 and rendered to images.
+
+## Building
+
+The game lives in `src/game.html`. Run `python3 build.py` to produce:
+
+- `index.html`, `sw.js`, `manifest.webmanifest`: the GitHub Pages site, installable as an app and
+  playable offline once loaded (this is what the Microsoft Store package wraps).
+- `dist/offline/`: a download that runs by opening `index.html` in any browser, no internet needed.
+- `dist/desktop-app/`: the files the Windows desktop app loads.
+
+Windows desktop app (Electron): `cd desktop && npm install && npm run build:winzip`
+(output in `dist/desktop/`).
+
+Store images (cover, hero, screenshots) are in `store/`.

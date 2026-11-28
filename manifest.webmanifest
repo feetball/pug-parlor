@@ -1,0 +1,34 @@
+{
+  "name": "Sophie's Pug Parlor",
+  "short_name": "Pug Parlor",
+  "id": "/pug-parlor/",
+  "description": "A cozy click-and-serve game: seat snorty pug guests, feed them, rub their bellies, and keep Sophie happy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#2B1D31",
+  "theme_color": "#7A4A9E",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
