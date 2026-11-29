@@ -1,0 +1,20 @@
+{
+  "appId": "io.github.feetball.pugparlor",
+  "appName": "Pug Parlor",
+  "webDir": "www",
+  "backgroundColor": "#2B1D31",
+  "loggingBehavior": "debug",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#2B1D31"
+  },
+  "plugins": {
+    "SystemBars": { "hidden": true, "initialViewportFitValueHint": "cover", "style": "DARK" }
+  }
+}

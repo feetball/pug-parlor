@@ -41,6 +41,13 @@ body{background:var(--frame);color:var(--paper);font-family:var(--body);
   color:var(--ink);font-family:var(--body);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .hint{color:#CDBBD6;text-align:center;font-size:13px;margin-top:10px}
 .hint kbd{font-family:var(--body);background:#45324D;border-radius:5px;padding:1px 6px;color:var(--paper)}
+/* Phone and tablet apps (html.app, set by build.py): the parlor fills the screen, credits live on the title screen */
+html.app,html.app body{overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+html.app body{display:flex;flex-direction:column;justify-content:center;padding-block:0;
+  padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+html.app .hint{display:none}
+.credits{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.credits p{font-size:13px;margin:0 0 6px}
 button{font-family:var(--body);cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
@@ -190,6 +197,7 @@ button{font-family:var(--body);cursor:pointer}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--grape-deep)}
 .btn.alt{background:var(--grape-soft);color:var(--grape-deep);box-shadow:0 4px 0 #CDB7E0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+a.btn{display:inline-block;text-decoration:none}
 .link{background:none;border:0;color:var(--ink-soft);font-weight:700;font-size:13px;text-decoration:underline;padding:4px}
 .f{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft)}
 input.t{font-family:var(--body);font-size:18px;font-weight:800;border:3px solid var(--grape-soft);border-radius:12px;padding:8px 12px;width:200px;color:var(--ink);background:#fff}
@@ -200,6 +208,7 @@ input.t:focus{border-color:var(--grape);outline:none}
 .diffs{display:flex;gap:6px;flex-wrap:wrap}
 .diff{border:0;border-radius:11px;padding:7px 12px;font-weight:800;font-size:14px;background:var(--grape-soft);color:var(--grape-deep);box-shadow:0 3px 0 #CDB7E0}
 .diff[aria-checked="true"]{background:var(--grape);color:var(--paper);box-shadow:0 3px 0 var(--grape-deep)}
+.diff[aria-disabled="true"]{opacity:.5}
 .how{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
 .stats{display:grid;grid-template-columns:1fr auto;gap:6px 20px;margin:14px 0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .stats b{text-align:right}
@@ -446,8 +455,17 @@ const DECOR=[
   {id:'bubbles',name:'Bubble machine',cost:130}
 ];
 
+/* ---------- free demo ----------
+   build.py sets window.PUG_DEMO={days,diffs,url} in the itch.io browser demo only.
+   The demo stops after `days` days, offers only the `diffs` difficulties, and keeps its own save. */
+const DEMO=window.PUG_DEMO||null;
+const demoOver=()=>!!DEMO&&save.day>DEMO.days;
+const diffLocked=k=>!!DEMO&&!DEMO.diffs.includes(k);
+const buyBtn=()=>`<a class="btn" href="${DEMO.url}" target="_blank" rel="noopener">Get the full game</a>`;
+const DEMO_PITCH='The full game keeps going with wrinkle wipes, the pupcake oven, the Busy and Pug Frenzy difficulties, and as many days as your pugs can handle.';
+
 /* ---------- save ---------- */
-const KEY='pugParlor.v1';
+const KEY=DEMO?'pugParlor.demo.v1':'pugParlor.v1';
 function defaultSave(){return {day:1,wallet:0,up:{cushion:0,hands:0,comfy:0,oven:0,radio:0,love:0,scoop:0,rubglove:0,roomba:0,welcome:0,tipjar:0,combo:0,throne:0,massager:0},items:{chew:0,snooze:0,biscuit:0,golden:0},decor:{},pugName:'Sophie',coat:'fawn',started:false,cuddles:0,difficulty:'normal'}}
 function loadSave(){
   try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.day){const d=defaultSave(); return Object.assign(d,s,{up:Object.assign(d.up,s.up||{}),items:Object.assign(d.items,s.items||{}),decor:s.decor||{}});}}catch(e){}
@@ -570,8 +588,12 @@ const sfx={ctx:null,on:true,
 
 /* ---------- fit ---------- */
 const wrap=$('#wrap');
+const APP=document.documentElement.classList.contains('app');
 function fit(){
-  const w=wrap.clientWidth, hAvail=Math.max(260,window.innerHeight-60);
+  const px=(el,p)=>parseFloat(getComputedStyle(el)[p])||0, root=document.documentElement;
+  const w=wrap.clientWidth, hAvail=APP
+    ?window.innerHeight-px(root,'paddingTop')-px(root,'paddingBottom')-px(document.body,'paddingTop')-px(document.body,'paddingBottom')
+    :Math.max(260,window.innerHeight-60);
   const s=Math.min(w/W,hAvail/H,1.4);
   stage.style.transform=`scale(${s})`;
   stage.style.left=((w-W*s)/2)+'px';
@@ -605,7 +627,7 @@ const DIFF={
   busy:{name:'Busy',queue:4,spawn:.8,drain:1.1,goal:1.3,tips:1.25,desc:'Up to 4 pugs in line and they arrive faster. Goals are higher, tips 25% bigger.'},
   frenzy:{name:'Pug Frenzy',queue:5,spawn:.62,drain:1.2,goal:1.6,tips:1.5,desc:'Up to 5 pugs in line, arriving fast. Goals are much higher, tips 50% bigger.'}
 };
-const dif=()=>DIFF[save.difficulty]||DIFF.normal;
+const dif=()=>(!diffLocked(save.difficulty)&&DIFF[save.difficulty])||DIFF.normal;
 const maxQ=()=>dif().queue;
 function queueXY(i){
   const n=maxQ();
@@ -809,7 +831,7 @@ function renderCounter(){
   const box=$('#counter');box.innerHTML='';
   STATIONS.forEach(id=>{
     const d=NEEDS[id],b=document.createElement('button');b.className='station'+(unlocked(id)?'':' locked');b.id='st-'+id;
-    b.innerHTML=`<span class="key">${d.key}</span>${unlocked(id)?'':`<span class="lock">Day ${d.unlock}</span>`}${ICON[id]}<span class="nm">${d.name}</span>${id==='cake'?'<span class="trays"></span>':''}`;
+    b.innerHTML=`<span class="key">${d.key}</span>${unlocked(id)?'':`<span class="lock">${DEMO&&d.unlock>DEMO.days?'Full game':`Day ${d.unlock}`}</span>`}${ICON[id]}<span class="nm">${d.name}</span>${id==='cake'?'<span class="trays"></span>':''}`;
     b.addEventListener('pointerdown',e=>{e.preventDefault();onStation(id)});
     b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onStation(id)}});
     box.appendChild(b);
@@ -823,7 +845,7 @@ function renderOven(){
 }
 function onStation(id){
   if(!g||!g.running||paused)return;
-  if(!unlocked(id)){toast(`${NEEDS[id].name} unlocks on day ${NEEDS[id].unlock}.`,1800);sfx.nope();return}
+  if(!unlocked(id)){toast(DEMO&&NEEDS[id].unlock>DEMO.days?`The ${NEEDS[id].name.toLowerCase()} is in the full game.`:`${NEEDS[id].name} unlocks on day ${NEEDS[id].unlock}.`,1800);sfx.nope();return}
   if(id==='cake'){
     const ready=g.oven.find(o=>o.state==='ready');
     if(ready){if(g.hands.length>=handsMax()){fullHands();return}ready.state='idle';addHand('cake')}
@@ -850,7 +872,7 @@ function renderHands(){
 /* ---------- hud, toasts, floats ---------- */
 function clockStr(t){const mins=9*60+Math.min(t,DAY_LEN)/DAY_LEN*8*60;let h=Math.floor(mins/60),m=Math.floor(mins%60/15)*15;const ap=h>=12?'pm':'am';h=h>12?h-12:h;return `${h}:${String(m).padStart(2,'0')} ${ap}`}
 function renderHud(){
-  $('#dayChip').textContent=save.difficulty&&save.difficulty!=='normal'?`Day ${save.day} · ${dif().name}`:`Day ${save.day}`;
+  $('#dayChip').textContent=demoOver()?'Demo complete':dif()!==DIFF.normal?`Day ${save.day} · ${dif().name}`:`Day ${save.day}`;
   $('#walletChip').innerHTML=`${BONE} ${save.wallet}`;
   if(!g)return;
   const goal=goalFor(save.day);
@@ -918,17 +940,18 @@ function show(html){card.innerHTML=html;overlay.hidden=false}
 function hide(){overlay.hidden=true}
 
 function titleScreen(){
-  const cont=save.started&&save.day>1;
+  const over=demoOver(),cont=save.started&&save.day>1&&!over;
   show(`<div class="row" style="gap:18px;flex-wrap:nowrap">
       <div id="tPug" style="flex:none;width:110px;height:128px">${pugSVG(save.coat,'ok',true)}</div>
-      <div style="min-width:0"><h1>Sophie's Pug Parlor</h1><p>Sophie runs the coziest pug daycare in town. Seat her snorty guests, feed them, rub their bellies, and keep the cushions tidy.</p></div>
+      <div style="min-width:0"><h1>Sophie's Pug Parlor</h1><p>Sophie runs the coziest pug daycare in town. Seat her snorty guests, feed them, rub their bellies, and keep the cushions tidy.</p>
+        ${DEMO?`<p style="font-size:13px;color:var(--ink-soft);margin-bottom:0"><b>Free demo:</b> ${over?`you've finished the demo. Thank you for playing!`:`the first ${DEMO.days} days.`} <a href="${DEMO.url}" target="_blank" rel="noopener" style="color:var(--grape-deep);font-weight:800">Get the full game</a></p>`:''}</div>
     </div>
     <div class="row" style="margin-top:14px;align-items:flex-end">
       <div style="display:flex;flex-direction:column;gap:6px"><span class="f">Sophie's coat</span>
         <div class="coats" role="radiogroup" aria-label="Coat color">${Object.entries(COATS).map(([k,c])=>`<button class="coat" role="radio" aria-checked="${k===save.coat}" data-coat="${k}" aria-label="${c.label}" title="${c.label}" style="background:${c.fur}"></button>`).join('')}</div></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px"><span class="f">Difficulty</span>
-      <div class="diffs" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([k,d])=>`<button class="diff" role="radio" aria-checked="${k===(save.difficulty||'normal')}" data-diff="${k}">${d.name}</button>`).join('')}</div>
+      <div class="diffs" role="radiogroup" aria-label="Difficulty">${Object.entries(DIFF).map(([k,d])=>`<button class="diff" role="radio" aria-checked="${DIFF[k]===dif()}"${diffLocked(k)?' aria-disabled="true" title="In the full game"':''} data-diff="${k}">${d.name}</button>`).join('')}</div>
       <span id="diffDesc" style="font-size:13px;color:var(--ink-soft)">${esc(dif().desc)}</span></div>
     <p style="font-size:13px;color:var(--ink-soft)">Sophie watches over the parlor from her throne. Cuddle her to fill her love meter, and she blesses the parlor: every pug calms down and tips double.${save.cuddles?` Sophie has had <b>${save.cuddles}</b> cuddles so far.`:''}${save.rescues?` You've helped her through <b>${save.rescues}</b> reverse sneeze${save.rescues>1?'s':''}.`:''}</p>
     <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><span class="f">Hear the pugs</span><div class="row" style="gap:6px">
@@ -938,10 +961,16 @@ function titleScreen(){
       <button class="btn alt" style="padding:5px 10px;font-size:13px" data-snd="grunt">Grumpy</button>
       <button class="btn alt" style="padding:5px 10px;font-size:13px" data-snd="rsDemo">Reverse sneeze</button></div></div>
     <div class="row" style="margin-top:12px">
-      <button class="btn" id="go">${cont?`Open for day ${save.day}`:'Open the parlor'}</button>
+      ${over?buyBtn():`<button class="btn" id="go">${cont?`Open for day ${save.day}`:'Open the parlor'}</button>`}
       ${cont?'<button class="btn alt" id="toShop">Shop</button>':''}
       <button class="btn alt" id="howBtn" aria-expanded="false">How to play</button>
+      ${APP?'<button class="btn alt" id="credBtn" aria-expanded="false">Credits</button>':''}
     </div>
+    ${APP?`<div class="credits" id="credits" hidden>
+      <p>Pugs rendered in Blender from “Perro Pug Sentado 01” by sergiopz32.sp (CC BY), via Sketchfab and Objaverse. Re-textured, with new eyes and accessories.</p>
+      <p>Reverse sneeze: “Pug reverse sneezing after a bath” by theeternalteambme, CC BY 3.0, via Wikimedia Commons. Clips cut and resampled.</p>
+      <p>Other pug sounds: public-domain (CC0) recordings from Freesound by samueljustice00, GB01, EpicWizard, jedg and mhtaylor67.</p>
+      <p>Fonts: Grandstander and Nunito, SIL Open Font License 1.1.</p></div>`:''}
     <ul class="how" id="how" hidden>
       <li>Tap a pug waiting at the door to seat it on a clean cushion.</li>
       <li>Grabbed the wrong thing? Tap it in your paws to put it back.</li>
@@ -956,16 +985,28 @@ function titleScreen(){
     ${save.started?`<div class="row" style="margin-top:8px"><button class="link" id="reset">Start over from day 1</button><span id="resetAsk" hidden>Erase all progress? <button class="link" id="resetYes" style="color:var(--bad)">Yes, erase</button> <button class="link" id="resetNo">Keep it</button></span></div>`:''}`);
   card.querySelectorAll('.coat').forEach(b=>b.addEventListener('click',()=>{save.coat=b.dataset.coat;persist();
     card.querySelectorAll('.coat').forEach(x=>x.setAttribute('aria-checked',x===b));$('#tPug').innerHTML=pugSVG(save.coat,'ok',true);updatePortrait();sophieMood='';renderSophie();sfx.snort()}));
-  card.querySelectorAll('.diff').forEach(b=>b.addEventListener('click',()=>{save.difficulty=b.dataset.diff;persist();
+  card.querySelectorAll('.diff').forEach(b=>b.addEventListener('click',()=>{
+    if(diffLocked(b.dataset.diff)){$('#diffDesc').textContent=`${DIFF[b.dataset.diff].name} is in the full game.`;sfx.nope();return}
+    save.difficulty=b.dataset.diff;persist();
     card.querySelectorAll('.diff').forEach(x=>x.setAttribute('aria-checked',x===b));$('#diffDesc').textContent=dif().desc;renderHud();sfx.boop(520)}));
   $('#howBtn').addEventListener('click',()=>{const h=$('#how');h.hidden=!h.hidden;$('#howBtn').setAttribute('aria-expanded',!h.hidden)});
+  if(APP)$('#credBtn').addEventListener('click',()=>{const c=$('#credits');c.hidden=!c.hidden;$('#credBtn').setAttribute('aria-expanded',!c.hidden);
+    if(!c.hidden)c.scrollIntoView({block:'nearest',behavior:'smooth'})});
   card.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()=>{sfx.init();if(!sfx.on){sfx.on=true;$('#muteBtn').style.opacity=1}sfx[b.dataset.snd]()}));
-  $('#go').addEventListener('click',startDay);
+  if(!over)$('#go').addEventListener('click',startDay);
   if(cont)$('#toShop').addEventListener('click',shopScreen);
   if(save.started){$('#reset').addEventListener('click',()=>{$('#resetAsk').hidden=false});$('#resetNo').addEventListener('click',()=>{$('#resetAsk').hidden=true});
     $('#resetYes').addEventListener('click',()=>{const n=save.pugName,c=save.coat;save=defaultSave();save.pugName=n;save.coat=c;persist();applyDecor();g=null;renderHud();titleScreen()})}
 }
-function startDay(){save.started=true;persist();hide();paused=false;$('#pauseBtn').textContent='II';newDay();sfx.snort();
+function demoEndScreen(){
+  show(`<h2>Thanks for playing the demo!</h2>
+    <div class="row" style="flex-wrap:nowrap;gap:12px;background:var(--grape-soft);border-radius:14px;padding:8px 14px">
+      <div style="flex:none">${pugSVG(save.coat,'happy',true).replace('width="120" height="112"','width="64" height="60"')}</div>
+      <p style="margin:0">${DEMO_PITCH}</p></div>
+    <div class="row" style="margin-top:12px">${buyBtn()}<button class="btn alt" id="back">Back to the door</button></div>`);
+  $('#back').addEventListener('click',titleScreen);
+}
+function startDay(){if(demoOver()){demoEndScreen();return}save.started=true;persist();hide();paused=false;$('#pauseBtn').textContent='II';newDay();sfx.snort();
   setTimeout(()=>{if(sfx.on&&(!sfx.ctx||sfx.ctx.state!=='running'))toast('Tap anywhere to turn on the pug sounds.',3000)},900)}
 function endDay(){
   g.running=false;setTimeout(renderBag,0);sfx.rsStop();$('#throat').hidden=true;g.rs=null;
@@ -985,11 +1026,14 @@ function endDay(){
     </div>
     <div class="stats"><span>Happy pugs</span><b>${g.happy}</b><span>Grumpy exits</span><b>${g.lost}</b>
       <span>Treats earned</span><b>${g.earned} / ${goal}</b><span>Treats in the jar</span><b>${save.wallet}</b></div>
+    ${demoOver()?`<p><b>That's the end of the free demo.</b> ${DEMO_PITCH}</p>
+    <div class="row" style="margin-top:12px">${buyBtn()}<button class="btn alt" id="back">Back to the door</button></div>`:`
     ${passed&&NEEDS.toy.unlock===save.day?'<p><b>Tomorrow:</b> squeaky balls.</p>':''}
     ${passed&&NEEDS.wipe.unlock===save.day?'<p><b>Tomorrow:</b> wrinkle wipes.</p>':''}
     ${passed&&NEEDS.cake.unlock===save.day?'<p><b>Tomorrow:</b> the pupcake oven.</p>':''}
     <div class="row" style="margin-top:12px"><button class="btn" id="toShop">Visit the shop</button>
-      <button class="btn alt" id="next">${passed?`Start day ${save.day}`:`Try day ${save.day} again`}</button></div>`);
+      <button class="btn alt" id="next">${passed?`Start day ${save.day}`:`Try day ${save.day} again`}</button></div>`}`);
+  if(demoOver()){$('#back').addEventListener('click',titleScreen);return}
   $('#toShop').addEventListener('click',shopScreen);$('#next').addEventListener('click',startDay);
 }
 function shopScreen(){

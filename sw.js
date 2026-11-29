@@ -1,6 +1,5 @@
-// Offline cache for Sophie's Pug Parlor (version d83e287350)
-const CACHE='pug-parlor-d83e287350';
-const FILES=["./", "index.html", "pug-sounds.wav", "manifest.webmanifest", "pugs/guest_apricot_blue.webp", "pugs/guest_apricot_green.webp", "pugs/guest_apricot_red.webp", "pugs/guest_black_blue.webp", "pugs/guest_black_green.webp", "pugs/guest_black_red.webp", "pugs/guest_fawn_blue.webp", "pugs/guest_fawn_green.webp", "pugs/guest_fawn_red.webp", "pugs/guest_silver_blue.webp", "pugs/guest_silver_green.webp", "pugs/guest_silver_red.webp", "pugs/sophie_apricot.webp", "pugs/sophie_black.webp", "pugs/sophie_fawn.webp", "pugs/sophie_silver.webp", "fonts/grandstander.woff2", "fonts/nunito.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+// Sophie's Pug Parlor moved to itch.io: clear the old offline copy of the game, then step aside.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))
+  .then(()=>self.registration.unregister()).then(()=>self.clients.matchAll({type:'window'}))
+  .then(cs=>cs.forEach(c=>c.navigate(c.url)))));

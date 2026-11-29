@@ -44,7 +44,7 @@ Progress is saved in your browser.
 
 ## Tech
 
-A self-contained `index.html` (plain HTML, CSS and JavaScript, no build step) plus `pug-sounds.wav` and
+A single `src/game.html` (plain HTML, CSS and JavaScript, no framework) plus `pug-sounds.wav` and
 the rendered pug images in `pugs/`. The pugs were rendered in Blender from a scanned 3D pug model,
 re-textured for four coat colors and dressed in bandanas (and, for Sophie, a crown and bow). If the sound file can't load, the game falls back to pug sounds synthesized
 in the browser with the Web Audio API.
@@ -76,9 +76,11 @@ and rendered to images.
 
 The game lives in `src/game.html`. Run `python3 build.py` to produce:
 
-- `index.html`, `sw.js`, `manifest.webmanifest`: the GitHub Pages site, installable as an app and
-  playable offline once loaded (this is what the Microsoft Store package wraps).
+- `index.html`, `sw.js`, `manifest.webmanifest`: the GitHub Pages site, which sends visitors to the
+  itch.io page (and clears the offline copy from browsers that installed the old site).
 - `dist/offline/`: a download that runs by opening `index.html` in any browser, no internet needed.
+- `dist/itch-demo/` and `dist/sophies-pug-parlor-demo.zip`: the free browser demo on itch.io (days 1
+  and 2). Update it with `butler push dist/itch-demo feetballz/sophies-pug-parlor:html5`.
 - `dist/desktop-app/`: the files the Windows desktop app loads.
 
 Windows desktop app (Electron): `cd desktop && npm install && npm run build:winzip`

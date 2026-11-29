@@ -4,23 +4,63 @@
   "version": "1.0.0",
   "description": "A cozy click-and-serve game about Sophie the pug's daycare.",
   "main": "main.js",
+  "desktopName": "sophies-pug-parlor.desktop",
   "author": "feetball",
+  "homepage": "https://feetballz.itch.io/sophies-pug-parlor",
   "license": "UNLICENSED",
   "scripts": {
     "app": "rm -rf app && cp -r ../dist/desktop-app app",
     "build:win": "npm run app && electron-builder --win dir --x64",
-    "build:winzip": "npm run app && electron-builder --win zip --x64"
+    "build:winzip": "npm run app && electron-builder --win zip --x64",
+    "build:linux": "npm run app && electron-builder --linux AppImage deb --x64",
+    "build:mac": "npm run app && electron-builder --mac zip --x64 --arm64"
   },
   "build": {
     "appId": "io.github.feetball.pugparlor",
     "productName": "Sophie's Pug Parlor",
-    "files": ["main.js", "app/**/*"],
-    "directories": { "output": "../dist/desktop" },
-    "win": { "icon": "app/icons/icon-512.png", "signAndEditExecutable": false },
-    "asar": true
+    "copyright": "Copyright © 2026 feetball",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "../dist/desktop"
+    },
+    "asar": true,
+    "win": {
+      "icon": "app/icons/icon-512.png",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.casual-games",
+      "artifactName": "SophiesPugParlor-${version}-mac-${arch}.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "darkModeSupport": false,
+      "minimumSystemVersion": "12.0"
+    },
+    "linux": {
+      "icon": "app/icons/icon-512.png",
+      "category": "Game",
+      "executableName": "sophies-pug-parlor",
+      "artifactName": "SophiesPugParlor-${version}-linux-${arch}.${ext}",
+      "synopsis": "A cozy pug daycare click-and-serve game",
+      "maintainer": "feetball (https://feetballz.itch.io)",
+      "desktop": {
+        "entry": {
+          "Name": "Sophie's Pug Parlor",
+          "Comment": "A cozy pug daycare click-and-serve game"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "deb": {
+      "packageName": "sophies-pug-parlor"
+    }
   },
   "devDependencies": {
-    "electron": "33.2.1",
-    "electron-builder": "25.1.8"
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
   }
 }

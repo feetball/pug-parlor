@@ -1,0 +1,6 @@
+node_modules/
+www/
+# Android signing secrets stay out of git (see README)
+android/keystore.properties
+*.jks
+*.keystore
