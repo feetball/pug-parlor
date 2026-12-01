@@ -87,3 +87,9 @@ Windows desktop app (Electron): `cd desktop && npm install && npm run build:winz
 (output in `dist/desktop/`).
 
 Store images (cover, hero, screenshots) are in `store/`.
+
+`privacy.html` and `support.html` are the App Store privacy policy and support pages, served by GitHub
+Pages at https://feetball.github.io/sophies-pug-parlor/privacy.html and `/support.html`.
+
+The iPhone and iPad app (`mobile/`, Capacitor) is landscape-only on iPhone. In the phone and tablet apps the
+960x600 parlor widens to fill wide screens (see `fit()` in `src/game.html`).

@@ -141,19 +141,20 @@ button{font-family:var(--body);cursor:pointer}
 
 /* decor */
 .decor{position:absolute;pointer-events:none}
-#d-rug{left:200px;top:120px;width:560px;height:340px;border-radius:50%;background:
+/* --dx: how much wider than 960 the stage is on wide phone screens (set by fit); the floor decor stretches with it */
+#d-rug{left:200px;top:120px;width:calc(560px + var(--dx,0px));height:340px;border-radius:50%;background:
   radial-gradient(circle at 50% 50%,transparent 60%,rgba(122,74,158,.18) 61% 64%,transparent 65%),
   rgba(255,255,255,.35);z-index:1}
-#d-lights{left:236px;top:58px;width:544px;height:40px;z-index:1}
+#d-lights{left:236px;top:58px;width:calc(544px + var(--dx,0px));height:40px;z-index:1}
 #d-plant{left:172px;top:368px;width:62px;height:104px;z-index:1}
 #d-portrait{left:186px;top:58px;width:44px;height:40px;z-index:2;background:var(--wood);border-radius:6px;padding:5px;box-sizing:border-box;
   box-shadow:0 3px 0 var(--wood-dark)}
 #d-portrait .in{width:100%;height:100%;background:var(--grape-soft);border-radius:3px;display:grid;place-items:center;overflow:hidden}
 #d-sign{left:340px;top:14px;z-index:7;font-family:var(--display);font-weight:800;font-size:22px;color:#FFE3EC;
   text-shadow:0 0 6px #FF7FA8,0 0 14px #FF4F8B;letter-spacing:2px;transform:rotate(-3deg)}
-#d-clock{left:520px;top:58px;width:40px;height:40px;z-index:2}
-#d-balloons{left:740px;top:54px;width:40px;height:84px;z-index:2}
-#d-bubbles{left:190px;top:110px;width:580px;height:350px;z-index:1;overflow:hidden}
+#d-clock{left:calc(520px + var(--dx,0px) / 2);top:58px;width:40px;height:40px;z-index:2}
+#d-balloons{left:calc(740px + var(--dx,0px));top:54px;width:40px;height:84px;z-index:2}
+#d-bubbles{left:190px;top:110px;width:calc(580px + var(--dx,0px));height:350px;z-index:1;overflow:hidden}
 #d-bubbles span{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
   background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(190,230,255,.18) 60%,rgba(255,200,240,.12));animation:bubble linear infinite}
 @keyframes bubble{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(30px,-380px);opacity:0}}
@@ -328,7 +329,8 @@ input.t:focus{border-color:var(--grape);outline:none}
 
 <script>
 (function(){
-const W=960,H=600,DAY_LEN=90;
+const H=600,DAY_LEN=90;
+let W=960,DX=0; /* stage width; the phone apps widen it on wide screens (see fit), DX = W-960 */
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -424,7 +426,7 @@ function useItem(id){
   save.items[id]--;persist();sfx.coin();
   if(id==='chew'){for(const p of g.pugs)if(p.state!=='leaving'){p.patience=Math.min(100,p.patience+40);floatAt(p.x+50,p.y+6,'✦','var(--gold-deep)')}toast('Calming chews for everyone. Ahh.',1800)}
   else if(id==='snooze'){g.snooze=15;toast('Doorbell snoozed: no new pugs for 15 seconds.',2200)}
-  else if(id==='biscuit'){g.love=Math.min(100,g.love+50);for(let h=0;h<3;h++)setTimeout(()=>floatAt(812+Math.random()*64,286,'♥','var(--blush)'),h*90);sfx.snort();if(g.love>=100)bless();renderSophie();toast('Sophie loves her biscuit!',1600)}
+  else if(id==='biscuit'){g.love=Math.min(100,g.love+50);for(let h=0;h<3;h++)setTimeout(()=>floatAt(812+DX+Math.random()*64,286,'♥','var(--blush)'),h*90);sfx.snort();if(g.love>=100)bless();renderSophie();toast('Sophie loves her biscuit!',1600)}
   else if(id==='golden'){g.golden+=3;toast('Golden kibble: the next 3 happy pugs pay double!',2200)}
   renderBag();
 }
@@ -560,7 +562,7 @@ const sfx={ctx:null,on:true,
     const g=this.ctx.createGain();g.gain.value=vol;s.connect(g).connect(this.master);s.start(when||0)},
   /* real recordings (CC0, Freesound) packed in pug-sounds.wav; the synthesized voices above stay as a fallback */
   loadReal(){if(this.realLoading)return;this.realLoading=true;
-    (window.PUG_SOUNDS_B64?Promise.resolve(Uint8Array.from(atob(window.PUG_SOUNDS_B64),c=>c.charCodeAt(0)).buffer):fetch('pug-sounds.wav').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()})).then(a=>new Promise((ok,no)=>this.ctx.decodeAudioData(a,ok,no))).then(ab=>{
+    (window.PUG_SOUNDS_B64?Promise.resolve(Uint8Array.from(atob(window.PUG_SOUNDS_B64),c=>c.charCodeAt(0)).buffer):fetch('pug-sounds.wav').then(r=>{if(!r.ok&&r.status!==0)throw new Error('missing');return r.arrayBuffer()})).then(a=>new Promise((ok,no)=>this.ctx.decodeAudioData(a,ok,no))).then(ab=>{
       const sr=ab.sampleRate,src=ab.getChannelData(0);
       const cut=([t,d])=>{const a=Math.floor(t*sr),n=Math.floor(d*sr),b=this.ctx.createBuffer(1,n,sr);b.getChannelData(0).set(src.subarray(a,a+n));return b};
       for(const k of ['snort','snore','grunt'])this.bank[k]=SPRITE[k].map(cut);
@@ -594,12 +596,25 @@ function fit(){
   const w=wrap.clientWidth, hAvail=APP
     ?window.innerHeight-px(root,'paddingTop')-px(root,'paddingBottom')-px(document.body,'paddingTop')-px(document.body,'paddingBottom')
     :Math.max(260,window.innerHeight-60);
+  /* Phone and tablet apps: on screens wider than the 960x600 parlor (a phone held sideways), widen the stage
+     to fill the screen instead of leaving bars at the sides. The extra room goes to the floor in the middle. */
+  if(APP){const nw=Math.round(Math.min(1300,Math.max(960,H*w/Math.max(1,hAvail))));
+    if(nw!==W){W=nw;DX=W-960;stage.style.width=W+'px';stage.style.setProperty('--dx',DX+'px');relayout()}}
   const s=Math.min(w/W,hAvail/H,1.4);
   stage.style.transform=`scale(${s})`;
   stage.style.left=((w-W*s)/2)+'px';
   wrap.style.height=(H*s)+'px';
 }
 window.addEventListener('resize',fit);
+/* iOS reports the notch's safe-area margins only after the first layout, without a resize event: refit when the space changes */
+if(window.ResizeObserver)new ResizeObserver(()=>fit()).observe(wrap);
+/* after the stage width changes: move the cushions (and the pugs on them) and redraw the string lights */
+function relayout(){
+  const els=[...document.querySelectorAll('#cushions .cushion')],pos=cushionLayout(els.length);
+  els.forEach((el,i)=>{el.style.left=pos[i][0]+'px'});
+  if(g)g.cush.forEach((c,i)=>{if(!pos[i])return;c.x=pos[i][0];if(c.pug&&c.pug.state!=='leaving')setPos(c.pug,c.x+20,c.y-4)});
+  if($('#d-lights').innerHTML)buildLights();
+}
 
 /* ---------- game state ---------- */
 let g=null, paused=false;
@@ -618,7 +633,7 @@ const spawnGap=()=>(Math.max(3,6.8-save.day*.45)+Math.random()*2)*dif().spawn;
 
 function cushionLayout(n){
   const rows=n<=4?[2,2]:n===5?[3,2]:[3,3], out=[];
-  rows.forEach((c,r)=>{const gap=c===2?60:22,total=c*160+(c-1)*gap,x0=186+(586-total)/2;for(let i=0;i<c;i++)out.push([x0+i*(160+gap),110+r*178])});
+  rows.forEach((c,r)=>{const gap=(c===2?60:22)+DX/(c+1),total=c*160+(c-1)*gap,x0=186+(586+DX-total)/2;for(let i=0;i<c;i++)out.push([x0+i*(160+gap),110+r*178])});
   return out;
 }
 const DIFF={
@@ -774,7 +789,7 @@ function onSophie(){
   if(g.t-g.lastCuddle<.25)return;g.lastCuddle=g.t;
   if(g.nap>0){sfx.snore();toast('Shh. Sophie is napping after her big blessing.',1500);return}
   save.cuddles=(save.cuddles||0)+1;sophieHappyT=performance.now()+900;
-  for(let h=0;h<3;h++)setTimeout(()=>floatAt(812+Math.random()*64,286+Math.random()*24,'♥','var(--blush)'),h*90);sfx.snuffle(1);
+  for(let h=0;h<3;h++)setTimeout(()=>floatAt(812+DX+Math.random()*64,286+Math.random()*24,'♥','var(--blush)'),h*90);sfx.snuffle(1);
   if(!g.bless){g.love=Math.min(100,g.love+(save.up.love?14:8));if(g.love>=100)bless()}
   renderSophie();
 }
@@ -788,7 +803,7 @@ function endRS(helped){
   sfx.rsStop();$('#throat').hidden=true;g.rs=null;sophieMood='';
   if(helped){
     save.rescues=(save.rescues||0)+1;sophieHappyT=performance.now()+2500;
-    for(let h=0;h<6;h++)setTimeout(()=>floatAt(800+Math.random()*90,276+Math.random()*40,'♥','var(--blush)'),h*80);
+    for(let h=0;h<6;h++)setTimeout(()=>floatAt(800+DX+Math.random()*90,276+Math.random()*40,'♥','var(--blush)'),h*80);
     setTimeout(()=>sfx.snuffle(),250);setTimeout(()=>sfx.snort(),900);
     toast('You helped Sophie! She is all better and loves you even more.',2800);
     g.love=Math.min(100,g.love+35);if(g.love>=100)bless();persist();
@@ -912,7 +927,7 @@ function update(dt){
   if(!g.rs&&g.rsQueue.length&&g.t>=g.rsQueue[0]&&!g.closed){if(g.bless>0||g.nap>0)g.rsQueue[0]=g.t+3;else{g.rsQueue.shift();startRS()}}
   if(g.rs){g.rs.t+=dt;if(g.rs.t>22)endRS(false)}
   renderSophie();
-  g.sh=(g.sh??1.5)-dt;if(g.sh<=0){g.sh=2.2+Math.random()*2.2;if(!g.nap)floatAt(816+Math.random()*60,292,'♥','rgba(242,125,151,.75)')}
+  g.sh=(g.sh??1.5)-dt;if(g.sh<=0){g.sh=2.2+Math.random()*2.2;if(!g.nap)floatAt(816+DX+Math.random()*60,292,'♥','rgba(242,125,151,.75)')}
   g.ambient-=dt;
   if(g.ambient<=0){g.ambient=1.6+Math.random()*2.6;
     const cand=g.pugs.filter(p=>p.state!=='leaving');
@@ -1061,11 +1076,18 @@ function shopScreen(){
   $('#next').addEventListener('click',startDay);$('#back').addEventListener('click',titleScreen);
 }
 function updatePortrait(){$('#portraitIn').innerHTML=pugSVG(save.coat,'happy',true).replace('width="120" height="112"','width="46" height="43"');$('#hudPug').innerHTML=pugSVG(save.coat,'ok',true).replace('width="120" height="112"','width="34" height="32"')}
+/* string lights, drawn to the stage's width (600 units across at the normal 960 width) */
+function buildLights(){
+  const lw=Math.round(600*(544+DX)/544),cols=['#F4C542','#F27D97','#8FD0E3','#A6D44E','#C9A9E3'];
+  let d='M0 6 Q150 34 300 6 T600 6';for(let x=900;x<lw+300;x+=300)d+=` T${x} 6`;
+  let s=`<path d="${d}" stroke="#6E5A74" stroke-width="2" fill="none"/>`;
+  for(let i=0;i*30<=lw;i++){const x=i*30,y=6+Math.sin((x%300)/300*Math.PI)*20*0.7+4;s+=`<circle cx="${x}" cy="${y}" r="5" fill="${cols[i%5]}"/>`}
+  const el=$('#d-lights');el.setAttribute('viewBox',`0 0 ${lw} 40`);el.innerHTML=s;
+}
 function applyDecor(){
   ['rug','lights','plant','portrait','sign','clock','balloons','bubbles'].forEach(id=>$('#d-'+id).toggleAttribute('hidden',!save.decor[id]));
-  if(!$('#d-lights').innerHTML){let s='<path d="M0 6 Q150 34 300 6 T600 6" stroke="#6E5A74" stroke-width="2" fill="none"/>';const cols=['#F4C542','#F27D97','#8FD0E3','#A6D44E','#C9A9E3'];
-    for(let i=0;i<=20;i++){const x=i*30,y=6+Math.sin((x%300)/300*Math.PI)*20*0.7+4;s+=`<circle cx="${x}" cy="${y}" r="5" fill="${cols[i%5]}"/>`}$('#d-lights').innerHTML=s}
-  const bb=$('#d-bubbles');if(!bb.children.length){let h='';for(let i=0;i<14;i++){const sz=8+Math.random()*16;h+=`<span style="left:${Math.random()*560}px;width:${sz}px;height:${sz}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*10}s"></span>`}bb.innerHTML=h}
+  if(!$('#d-lights').innerHTML)buildLights();
+  const bb=$('#d-bubbles');if(!bb.children.length){let h='';for(let i=0;i<14;i++){const sz=8+Math.random()*16;h+=`<span style="left:${Math.random()*96}%;width:${sz}px;height:${sz}px;animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*10}s"></span>`}bb.innerHTML=h}
   updatePortrait();
 }
 function togglePause(){
